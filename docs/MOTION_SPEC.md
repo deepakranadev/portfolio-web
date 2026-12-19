@@ -6,7 +6,7 @@ Checked against the installed versions: GSAP 3.15.1, `@gsap/react` 2.1.2, Lenis 
 
 ## 1. Principles
 
-1. Motion does one of three jobs: confirm an input, introduce a heading, or connect two pages. Anything else is cut.
+1. Motion does one of three jobs: confirm an input, introduce a heading, or connect two pages. Anything else is cut. `RevealMask` (section 5) is the single named exception.
 2. Content is readable without motion, without JavaScript, and if a script fails.
 3. Everything plays once. No loops, marquees, parallax, or scroll-scrubbed effects. The scrolling "Technologies" strip in the reference mock becomes a static list.
 4. Animate `transform` and `opacity` only, plus colour and border on state changes. Nothing may shift layout.
@@ -26,12 +26,13 @@ Checked against the installed versions: GSAP 3.15.1, `@gsap/react` 2.1.2, Lenis 
 
 ## 3. Duration tiers
 
-| Token               | Value | Use                                               |
-| ------------------- | ----- | ------------------------------------------------- |
-| `--duration-state`  | 120ms | Hover, focus, press, colour, border               |
-| `--duration-enter`  | 200ms | Content fades, project preview swap, page fade-in |
-| `--duration-page`   | 600ms | Project image morph between pages                 |
-| `--duration-reveal` | 700ms | Headline line reveals                             |
+| Token               | Value | Use                                                |
+| ------------------- | ----- | -------------------------------------------------- |
+| `--duration-state`  | 120ms | Hover, focus, press, colour, border                |
+| `--duration-enter`  | 200ms | Content fades, project preview swap, page fade-in  |
+| `--duration-mask`   | 480ms | `RevealMask` on below-the-fold flagship media only |
+| `--duration-page`   | 600ms | Project image morph between pages                  |
+| `--duration-reveal` | 700ms | Headline line reveals                              |
 
 Line stagger is 60ms, capped at 180ms total. No other durations.
 
@@ -100,11 +101,38 @@ The landing `h1` is server-rendered, so it would flash visible and then hide whe
 | `scrub`, `pin`, `snap` | Not used. Use CSS `position: sticky` if something must stay in view |
 | `markers`              | Never committed                                                     |
 
-- Only two things use it: `h2` line reveals, and a 200ms opacity fade on project images and section bodies.
+- Only three things use it: `h2` line reveals, a 200ms opacity fade on standard images and section bodies, and `RevealMask` on below-the-fold flagship media.
 - One trigger per section, created in page order. No per-item triggers in lists.
 - **Skip anything already on screen** when the trigger is created, such as after an anchor link, reload or Back. It stays visible with no animation.
 - Images have fixed `width` and `height` or an aspect ratio, so trigger positions do not move. Call `ScrollTrigger.refresh()` only after a layout change that is not a resize.
 - Keyboard focus must never land on invisible content. If focus enters an unrevealed section, finish its animation immediately.
+
+### RevealMask: the one exception
+
+`RevealMask` from `@workspace/motion/reveal-mask` slides media up from behind its own frame. It introduces neither a heading nor a page, so it is allowed by name, and only for flagship media below the fold:
+
+- the primary image of a Selected Work project
+- a case study's main visuals, except the hero at the top of the page
+
+Every other image and every section uses the 200ms fade.
+
+- **How:** the frame has `overflow: hidden` and the content moves from `translateY(100%)` to `0`. Transform only, never `clip-path`.
+- **Timing:** 480ms (`--duration-mask`) on the kestrel curve, once.
+- The other rules in this section apply, so media already on screen when the page loads appears without the reveal.
+
+### Above-the-fold media: never animated on load
+
+The landing hero preview and the case study hero are static and visible in the first paint. The headline owns the entrance. Never wrap them in `RevealMask`, fade them in, or hide them in CSS. The case study hero still takes part in the page morph (section 6).
+
+Each page has at most one such image. Load it early, because it is the likely LCP element:
+
+```tsx
+<Image loading="eager" fetchPriority="high" sizes="..." />
+```
+
+- Set both: `fetchPriority` alone does not turn off lazy loading.
+- Do not use `priority`, which is deprecated in Next.js 16.
+- Every other image keeps the default lazy loading.
 
 ## 6. Page transitions
 
@@ -137,13 +165,13 @@ Use React's `<ViewTransition>`, which Next.js 16 supports without configuration.
 
 With `prefers-reduced-motion: reduce`:
 
-| Motion           | Behaviour                                                          |
-| ---------------- | ------------------------------------------------------------------ |
-| Headline reveals | SplitText is never created. Heading is plain and visible           |
-| Scroll fades     | No ScrollTriggers. Content is visible                              |
-| Page transitions | Instant swap: 0s duration and delay on every `::view-transition-*` |
-| Hover and focus  | Colour still changes, instantly (`motion-reduce:transition-none`)  |
-| Lenis            | Not created                                                        |
+| Motion                     | Behaviour                                                          |
+| -------------------------- | ------------------------------------------------------------------ |
+| Headline reveals           | SplitText is never created. Heading is plain and visible           |
+| Scroll fades, `RevealMask` | No ScrollTriggers. Content is visible                              |
+| Page transitions           | Instant swap: 0s duration and delay on every `::view-transition-*` |
+| Hover and focus            | Colour still changes, instantly (`motion-reduce:transition-none`)  |
+| Lenis                      | Not created                                                        |
 
 - All GSAP and Lenis setup goes inside `gsap.matchMedia()` with `(prefers-reduced-motion: no-preference)`.
 - Changing the setting while the page is open takes effect without a reload.
@@ -153,11 +181,11 @@ With `prefers-reduced-motion: reduce`:
 - `useGSAP()` with `{ scope: ref }` in client components. Never `useEffect`.
 - Anything created later, such as in an event handler, goes through `contextSafe()`.
 - Keep client components to the animated element. Section content stays server-rendered.
-- GSAP code lives in `apps/web` until `packages/motion` has a manifest.
+- Shared GSAP code lives in `packages/motion`. Import `gsap` from `@workspace/motion/gsap`, never from `gsap` directly.
 
 ## 10. Done means
 
-- [ ] Only the kestrel curve and the four durations appear in the code
+- [ ] Only the kestrel curve and the five durations appear in the code
 - [ ] With JavaScript off, every page is complete and readable
 - [ ] With the GSAP bundle blocked, the headline appears within about 1.5s
 - [ ] With reduced motion on, nothing moves and nothing is missing
@@ -166,4 +194,5 @@ With `prefers-reduced-motion: reduce`:
 - [ ] Headings re-wrap correctly when resized from 1440px to 360px during and after a reveal
 - [ ] A screen reader reads each split heading once, as one sentence
 - [ ] Motion adds no layout shift
+- [ ] Above-the-fold media is visible in the first paint, with `loading="eager"` and `fetchPriority="high"`
 - [ ] Checked in current Chrome, Safari and Firefox

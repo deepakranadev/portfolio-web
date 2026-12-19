@@ -1,0 +1,64 @@
+/* Needs the variables from @workspace/design-tokens/theme.css. */
+@import "lenis/dist/lenis.css";
+
+/* SplitHeadline: room for descenders inside the line mask, with no layout shift */
+.reveal-line {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* SplitHeadline: avoid a flash before GSAP starts. Shows itself if GSAP never does. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-hero-title]:not([data-ready]) {
+    opacity: 0;
+    animation: hero-failsafe 1ms 1500ms forwards;
+  }
+}
+
+@keyframes hero-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* RevealMask: the frame the content slides out from */
+[data-reveal-mask] {
+  overflow: hidden;
+}
+
+/* PageTransition: old page out, then new page in. Root is everything unnamed. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-old(.page-exit) {
+  animation: page-fade-out var(--duration-state) var(--ease-kestrel) both;
+}
+
+::view-transition-new(root),
+::view-transition-new(.page-enter) {
+  animation: page-fade-in var(--duration-enter) var(--ease-kestrel)
+    var(--duration-state) both;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -14,17 +14,17 @@ pnpm + Turborepo. Next.js 16 App Router, React 19, Tailwind v4, shadcn (`base-no
 
 ## Workspace
 
-| Path                         | Package                        | Owns                                                         |
-| ---------------------------- | ------------------------------ | ------------------------------------------------------------ |
-| `apps/web`                   | `web`                          | Routes, page sections, app-only components                   |
-| `packages/ui`                | `@workspace/ui`                | shadcn primitives, `cn`, `globals.css`                       |
-| `packages/motion`            | `@workspace/motion`            | GSAP setup, shared motion hooks. **Not scaffolded yet**      |
-| `packages/design-tokens`     | `@workspace/design-tokens`     | Tokens derived from `docs/design.md`. **Not scaffolded yet** |
-| `packages/eslint-config`     | `@workspace/eslint-config`     | Shared ESLint configs                                        |
-| `packages/typescript-config` | `@workspace/typescript-config` | Shared tsconfigs                                             |
+| Path                         | Package                        | Owns                                        |
+| ---------------------------- | ------------------------------ | ------------------------------------------- |
+| `apps/web`                   | `web`                          | Routes, page sections, app-only components  |
+| `packages/ui`                | `@workspace/ui`                | shadcn primitives, `cn`, `globals.css`      |
+| `packages/motion`            | `@workspace/motion`            | GSAP setup, motion primitives, `styles.css` |
+| `packages/design-tokens`     | `@workspace/design-tokens`     | Tokens derived from `docs/design.md`        |
+| `packages/eslint-config`     | `@workspace/eslint-config`     | Shared ESLint configs                       |
+| `packages/typescript-config` | `@workspace/typescript-config` | Shared tsconfigs                            |
 
-- `motion` and `design-tokens` are empty directories with no `package.json`. Do not import them until they have a manifest, `exports`, `lint` and `typecheck` scripts, and a `workspace:*` entry in each consumer.
-- Until `motion` exists, GSAP code lives in `apps/web`, which holds the `gsap`, `@gsap/react` and `lenis` dependencies.
+- `motion` owns the `gsap`, `@gsap/react` and `lenis` dependencies. Import GSAP from `@workspace/motion/gsap`, which registers the plugins and the ease.
+- A new `--text-*` token must also be added to `TEXT_SIZES` in `packages/ui/src/lib/utils.ts`, or `cn` treats it as a colour.
 - Packages never import from `apps/*`.
 
 ## shadcn components

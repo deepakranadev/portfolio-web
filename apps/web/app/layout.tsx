@@ -1,14 +1,29 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import {
+  Commissioner,
+  Red_Hat_Display,
+  Source_Code_Pro,
+} from "next/font/google"
 
 import "@workspace/ui/globals.css"
+import "@workspace/motion/styles.css"
+import { SmoothScrollProvider } from "@workspace/motion/smooth-scroll-provider"
+import { cn } from "@workspace/ui/lib/utils"
+
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@workspace/ui/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const fontDisplay = Red_Hat_Display({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-face-display",
+})
+
+const fontBody = Commissioner({
+  subsets: ["latin"],
+  variable: "--font-face-body",
+})
+
+const fontMono = Source_Code_Pro({
+  subsets: ["latin"],
+  variable: "--font-face-mono",
 })
 
 export default function RootLayout({
@@ -20,10 +35,17 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn(
+        "font-sans antialiased",
+        fontDisplay.variable,
+        fontBody.variable,
+        fontMono.variable
+      )}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider forcedTheme="dark">
+          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

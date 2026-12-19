@@ -1,0 +1,118 @@
+/*
+ * Studio Kestrel tokens, derived from docs/design.md.
+ * Import after "tailwindcss". `static` emits every variable, so plain CSS and
+ * other packages can use the ones no utility class references.
+ */
+@theme static {
+  /* Colour */
+  --color-obsidian: #0a0a0b;
+  --color-warm-bone: #f4f1ea;
+  --color-vermilion: #ff4d2e;
+  --color-on-vermilion: #0a0a0b;
+  --color-surface: #0a0a0b;
+  --color-on-surface: #f4f1ea;
+  --color-surface-container: #141416;
+  --color-on-surface-container: #f4f1ea;
+  --color-surface-container-high: #1c1c1f;
+  --color-on-surface-muted: #adaba5;
+  --color-outline: #31312c;
+  --color-outline-subtle: #1c1c18;
+
+  /* Font families. The app loads the files and sets the --font-face-* names. */
+  --font-display: var(--font-face-display), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-face-body), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-face-mono), ui-monospace, monospace;
+
+  /* Type scale. Sizes are rem; the calc() ratios keep the px values from the spec. */
+  --text-display-xl: 4.5rem;
+  --text-display-xl--line-height: calc(74 / 72);
+  --text-display-xl--letter-spacing: calc(-2.2em / 72);
+  --text-display-xl--font-weight: 700;
+
+  --text-display-xl-mobile: 2rem;
+  --text-display-xl-mobile--line-height: calc(36 / 32);
+  --text-display-xl-mobile--letter-spacing: calc(-0.8em / 32);
+  --text-display-xl-mobile--font-weight: 700;
+
+  --text-headline-lg: 2.5rem;
+  --text-headline-lg--line-height: calc(44 / 40);
+  --text-headline-lg--letter-spacing: calc(-1.2em / 40);
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 1.75rem;
+  --text-headline-lg-mobile--line-height: calc(32 / 28);
+  --text-headline-lg-mobile--letter-spacing: calc(-0.6em / 28);
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: calc(34 / 28);
+  --text-headline-md--letter-spacing: calc(-0.5em / 28);
+  --text-headline-md--font-weight: 600;
+
+  --text-title-md: 1.25rem;
+  --text-title-md--line-height: calc(28 / 20);
+  --text-title-md--letter-spacing: calc(-0.3em / 20);
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: calc(28 / 18);
+  --text-body-lg--letter-spacing: 0em;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 1rem;
+  --text-body-md--line-height: calc(24 / 16);
+  --text-body-md--letter-spacing: 0em;
+  --text-body-md--font-weight: 400;
+
+  --text-label-md: 0.9375rem;
+  --text-label-md--line-height: calc(20 / 15);
+  --text-label-md--letter-spacing: calc(0.1em / 15);
+  --text-label-md--font-weight: 600;
+
+  --text-mono-sm: 0.8125rem;
+  --text-mono-sm--line-height: calc(18 / 13);
+  --text-mono-sm--letter-spacing: calc(0.3em / 13);
+  --text-mono-sm--font-weight: 500;
+
+  /* Spacing: p-gutter-lg, gap-gutter-md, py-section, px-page-margin */
+  --spacing-gutter-xs: 0.25rem;
+  --spacing-gutter-sm: 0.5rem;
+  --spacing-gutter-md: 1rem;
+  --spacing-gutter-lg: 1.5rem;
+  --spacing-gutter-xl: 2rem;
+  --spacing-section: 6rem;
+  --spacing-page-margin: 3rem;
+  --container-page: 75rem;
+
+  /*
+   * Radii. The spec stops at 6px. shadcn primitives also use lg to 4xl, so lg
+   * takes the 4px default (buttons) and the rest stay at the 6px maximum.
+   */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-md: 6px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
+  --radius-4xl: 6px;
+  --radius-full: 9999px;
+
+  /* Motion. motion.utils.ts repeats these for GSAP. Change both together. */
+  --ease-kestrel: cubic-bezier(0.2, 0, 0, 1);
+  --duration-state: 120ms;
+  --duration-enter: 200ms;
+  --duration-mask: 480ms;
+  --duration-page: 600ms;
+  --duration-reveal: 700ms;
+
+  /* Tailwind reads duration-* utilities from --transition-duration-*. */
+  --transition-duration-state: var(--duration-state);
+  --transition-duration-enter: var(--duration-enter);
+  --transition-duration-mask: var(--duration-mask);
+  --transition-duration-page: var(--duration-page);
+  --transition-duration-reveal: var(--duration-reveal);
+  --default-transition-duration: var(--duration-state);
+  --default-transition-timing-function: var(--ease-kestrel);
+}

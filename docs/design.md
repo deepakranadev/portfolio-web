@@ -136,13 +136,14 @@ rounded:
 
 ## Motion & Micro-interaction
 
-One easing curve, `cubic-bezier(0.2, 0, 0, 1)`, at four durations. Color, border, and opacity states change in `120ms`; content enters in `200ms`. Longer motion is reserved for headline reveals and page transitions. No decorative looping animations, no glowing pulses, and no layout-shifting transforms. Full rules, including reduced motion, are in `docs/MOTION_SPEC.md`.
+One easing curve, `cubic-bezier(0.2, 0, 0, 1)`, at five durations. Color, border, and opacity states change in `120ms`; content enters in `200ms`. Longer motion is reserved for headline reveals, focal media reveals and page transitions. No decorative looping animations, no glowing pulses, and no layout-shifting transforms. Full rules, including reduced motion, are in `docs/MOTION_SPEC.md`.
 
 ```yaml
 motion:
   easing: cubic-bezier(0.2, 0, 0, 1)
   state-change: 120ms
   surface-enter: 200ms
+  focal-media-reveal: 480ms
   page-transition: 600ms
   headline-reveal: 700ms
 ```
