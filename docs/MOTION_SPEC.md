@@ -46,9 +46,9 @@ The stagger is 120ms everywhere, so items arrive one by one. The intro's line an
 | At    | What                                                                    | Component                   |
 | ----- | ----------------------------------------------------------------------- | --------------------------- |
 | 0s    | A vermilion line grows from the centre of an obsidian screen, 900ms     | `IntroLoader`               |
-| 0.15s | The name rises out of the line, then sinks back into it at 0.95s        | `IntroLoader`               |
-| 1.25s | The line splits and the two halves part up and down, 900ms              | `IntroLoader`               |
-| 1.65s | The hero arrives 120ms apart: role, headline lines, copy, button, image | `HeroRise`, `SplitHeadline` |
+| 0.1s  | The name rises out of the line, then sinks back into it at 0.7s         | `IntroLoader`               |
+| 0.95s | The line splits and the two halves part up and down, 900ms              | `IntroLoader`               |
+| 1.3s  | The hero arrives 120ms apart: role, headline lines, image, copy, button | `HeroRise`, `SplitHeadline` |
 
 **The intro** plays once per session (`sessionStorage`) on a first load of `/` without an anchor, and on every load in development. An inline script decides before first paint by setting `<html data-intro>`; `lib/intro.ts` lists its states. The page is fully rendered underneath. Lenis is stopped until it clears. If GSAP never starts, CSS removes it after 3s. It also plays with reduced motion, by the owner's decision.
 
@@ -58,7 +58,7 @@ The stagger is 120ms everywhere, so items arrive one by one. The intro's line an
 
 **Headlines** are the landing and case study `h1` only, split by line with `autoSplit`, `aria: "auto"` and a revert at the end. `.reveal-line` has padding for descenders.
 
-The hero image is the likely LCP element, so load it with `loading="eager"` and `fetchPriority="high"`, not the deprecated `priority`. On the landing page it arrives last; on a case study it is never animated.
+The hero image is the likely LCP element, so load it with `loading="eager"` and `fetchPriority="high"`, not the deprecated `priority`. On the landing page it arrives with the headline, and the intro's beats add directly to its LCP, so keep them short; on a case study it is never animated.
 
 ## 5. Scroll
 

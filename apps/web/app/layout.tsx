@@ -15,6 +15,7 @@ import { QuickNav } from "@/components/quick-nav/quick-nav"
 import { getQuickNavGroups } from "@/components/quick-nav/quick-nav.utils"
 import { SiteFooter } from "@/components/site-footer/site-footer"
 import { SiteHeader } from "@/components/site-header/site-header"
+import { SkipLink } from "@/components/skip-link"
 import { ThemeProvider } from "@/components/theme-provider"
 import { site } from "@/content/site.utils"
 
@@ -58,6 +59,7 @@ export default function RootLayout({
         />
         <ThemeProvider forcedTheme="dark">
           <SmoothScrollProvider>
+            <SkipLink />
             <SiteHeader name={site.person.name} />
             {children}
             <SiteFooter email={site.person.email} links={site.person.links} />

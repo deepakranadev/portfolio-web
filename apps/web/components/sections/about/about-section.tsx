@@ -13,7 +13,7 @@ export function AboutSection({
     <section
       id="about"
       aria-labelledby="about-title"
-      className="theme-raised -scroll-mt-(--header-height) border-t-2 border-t-vermilion bg-surface lg:flex lg:min-h-[calc(100dvh-6.875rem)] lg:items-center"
+      className="theme-raised -scroll-mt-(--header-height) border-t-2 border-t-vermilion bg-surface lg:flex lg:min-h-[calc(100dvh-6.875rem)] lg:items-center [:root:has(header_:focus-visible)_&]:scroll-mt-0"
     >
       <div className="mx-auto grid w-full max-w-page items-start gap-12 px-gutter-lg py-section md:px-page-margin lg:grid-cols-12 lg:gap-gutter-lg lg:py-12">
         <div

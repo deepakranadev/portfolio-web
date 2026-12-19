@@ -45,7 +45,7 @@ export function HeroSection({
           </Link>
         </HeroRise>
       </div>
-      <HeroRise order={6} className="lg:col-span-5">
+      <HeroRise order={3} className="lg:col-span-5">
         <Image
           {...image}
           alt={image.alt}

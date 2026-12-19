@@ -12,7 +12,7 @@ import { site } from "@/content/site.utils"
 export default function Page() {
   return (
     <PageTransition>
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <RevealOnScroll>
           <HeroSection {...site.hero} />
           <TechnologiesSection skills={site.skills} />

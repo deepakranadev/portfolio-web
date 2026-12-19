@@ -35,7 +35,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   return (
     <PageTransition>
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <RevealOnScroll>
           <CaseStudy project={project} nextProject={getNextProject(slug)} />
         </RevealOnScroll>

@@ -5,7 +5,7 @@ import { NAV_ITEMS } from "./site-header.utils"
 
 export function SiteHeader({ name }: SiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-5 border-b bg-surface [view-transition-name:site-header]">
+    <header className="sticky top-0 z-5 border-b bg-surface [view-transition-name:site-header] has-focus-visible:z-20">
       <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-x-gutter-md px-gutter-lg py-gutter-sm md:px-page-margin md:py-gutter-md">
         <Link
           href="/"
