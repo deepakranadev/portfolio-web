@@ -50,7 +50,9 @@ export function RevealMask({ children, className }: RevealMaskProps) {
 
   return (
     <div ref={frameRef} className={className} data-reveal-mask="">
-      <div ref={contentRef}>{children}</div>
+      <div ref={contentRef} className="h-full">
+        {children}
+      </div>
     </div>
   )
 }

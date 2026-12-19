@@ -24,7 +24,7 @@
   --font-mono: var(--font-face-mono), ui-monospace, monospace;
 
   /* Type scale. Sizes are rem; the calc() ratios keep the px values from the spec. */
-  --text-display-xl: 4.5rem;
+  --text-display-xl: clamp(4.5rem, 5vw, 6rem);
   --text-display-xl--line-height: calc(74 / 72);
   --text-display-xl--letter-spacing: calc(-2.2em / 72);
   --text-display-xl--font-weight: 700;
@@ -81,8 +81,9 @@
   --spacing-gutter-lg: 1.5rem;
   --spacing-gutter-xl: 2rem;
   --spacing-section: 6rem;
-  --spacing-page-margin: 3rem;
-  --container-page: 75rem;
+  /* The reference keeps content at 86% of the screen, up to a 1920px page. */
+  --spacing-page-margin: clamp(3rem, 6.9vw, 8.25rem);
+  --container-page: 120rem;
 
   /*
    * Radii. The spec stops at 6px. shadcn primitives also use lg to 4xl, so lg
@@ -105,11 +106,13 @@
   --duration-enter: 200ms;
   --duration-mask: 480ms;
   --duration-page: 600ms;
-  --duration-reveal: 700ms;
+  --duration-rise: 450ms;
+  --duration-reveal: 550ms;
 
   /* Tailwind reads duration-* utilities from --transition-duration-*. */
   --transition-duration-state: var(--duration-state);
   --transition-duration-enter: var(--duration-enter);
+  --transition-duration-rise: var(--duration-rise);
   --transition-duration-mask: var(--duration-mask);
   --transition-duration-page: var(--duration-page);
   --transition-duration-reveal: var(--duration-reveal);

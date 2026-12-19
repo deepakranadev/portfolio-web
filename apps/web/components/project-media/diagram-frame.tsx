@@ -1,3 +1,5 @@
+import { DrawLines } from "@workspace/motion/draw-lines"
+
 import type { DiagramFrameProps } from "./diagram-frame.types"
 
 /** Diagrams lay themselves out from this container's width, not the screen's. */
@@ -7,7 +9,9 @@ export function DiagramFrame({ caption, children }: DiagramFrameProps) {
       <figcaption className="text-body-md text-on-surface-muted">
         {caption}
       </figcaption>
-      <div className="flex flex-1 flex-col justify-center">{children}</div>
+      <DrawLines className="flex flex-1 flex-col justify-center">
+        {children}
+      </DrawLines>
     </figure>
   )
 }

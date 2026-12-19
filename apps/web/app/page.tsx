@@ -1,15 +1,29 @@
 import { PageTransition } from "@workspace/motion/page-transition"
+import { RevealOnScroll } from "@workspace/motion/reveal-on-scroll"
 
+import { AboutSection } from "@/components/sections/about/about-section"
+import { CraftSection } from "@/components/sections/craft/craft-section"
 import { HeroSection } from "@/components/sections/hero/hero-section"
 import { SelectedWorkSection } from "@/components/sections/selected-work/selected-work-section"
+import { TechnologiesSection } from "@/components/sections/technologies/technologies-section"
 import { site } from "@/content/site.utils"
 
 export default function Page() {
   return (
     <PageTransition>
       <main>
-        <HeroSection {...site.hero} />
-        <SelectedWorkSection projects={site.projects} />
+        <RevealOnScroll>
+          <HeroSection {...site.hero} />
+          <TechnologiesSection skills={site.skills} />
+          <SelectedWorkSection projects={site.projects} />
+          <CraftSection items={site.craft} />
+          <AboutSection
+            person={site.person}
+            about={site.about}
+            experience={site.experience}
+            education={site.education}
+          />
+        </RevealOnScroll>
       </main>
     </PageTransition>
   )

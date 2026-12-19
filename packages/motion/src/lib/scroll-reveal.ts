@@ -1,7 +1,7 @@
 import { gsap, ScrollTrigger } from "./gsap"
 
 /** True when the reader can already see the element or has scrolled past it. */
-function hasReachedViewport(element: Element) {
+export function hasReachedViewport(element: Element) {
   return element.getBoundingClientRect().top < window.innerHeight
 }
 
@@ -17,18 +17,20 @@ export function whenOffScreen(element: Element, create: () => void) {
 }
 
 /**
- * Starts at "top 80%", or at the end of the page for elements too low to reach
- * it, which would otherwise stay hidden. GSAP's own `clamp()` is not enough: it
- * only corrects `start` in a global refresh, not when a trigger is created.
+ * "top 80%", or the end of the page for elements too low to reach it, which
+ * would otherwise stay hidden. GSAP's own `clamp()` is not enough: it only
+ * corrects `start` in a global refresh, not when a trigger is created.
  */
+export function getRevealStart(element: Element) {
+  const top = element.getBoundingClientRect().top + window.scrollY
+  const lastReachable = ScrollTrigger.maxScroll(window) - 1
+  return Math.min(top - window.innerHeight * 0.8, lastReachable)
+}
+
 export function revealOnEnter(element: Element): ScrollTrigger.Vars {
   return {
     trigger: element,
-    start: () => {
-      const top = element.getBoundingClientRect().top + window.scrollY
-      const lastReachable = ScrollTrigger.maxScroll(window) - 1
-      return Math.min(top - window.innerHeight * 0.8, lastReachable)
-    },
+    start: () => getRevealStart(element),
     once: true,
   }
 }

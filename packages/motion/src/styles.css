@@ -7,11 +7,18 @@
   margin-bottom: -0.12em;
 }
 
-/* SplitHeadline: avoid a flash before GSAP starts. Shows itself if GSAP never does. */
+/*
+ * Above-the-fold entrances: avoid a flash before GSAP starts. They show
+ * themselves if GSAP never does, later when the intro is covering them.
+ */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-hero-title]:not([data-ready]) {
+  [data-hero-item]:not([data-ready]) {
     opacity: 0;
     animation: hero-failsafe 1ms 1500ms forwards;
+  }
+
+  html[data-intro] [data-hero-item]:not([data-ready]) {
+    animation-delay: 4000ms;
   }
 }
 
@@ -21,9 +28,99 @@
   }
 }
 
+/* IntroLoader: shown only while <html data-intro> says so. See lib/intro.ts. */
+[data-intro-curtain] {
+  display: none;
+}
+
+html[data-intro]:not([data-intro="done"]) [data-intro-curtain] {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  align-items: center;
+  background: var(--color-obsidian);
+}
+
+/* If GSAP has not taken over by now, uncover the page. */
+html[data-intro="play"] [data-intro-curtain] {
+  animation: intro-failsafe 1ms 3000ms forwards;
+}
+
+[data-intro-sweep] {
+  height: 1px;
+  background: var(--color-vermilion);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Lenis hides the scrollbar while stopped, which would shift the page. */
+html[data-intro].lenis.lenis-stopped {
+  overflow: visible;
+}
+
 /* RevealMask: the frame the content slides out from */
 [data-reveal-mask] {
   overflow: hidden;
+}
+
+/*
+ * Marquee: always moves, even with reduced motion. That is the site owner's
+ * choice (docs/MOTION_SPEC.md), so hover and focus must keep pausing it.
+ */
+[data-marquee] {
+  overflow: hidden;
+}
+
+[data-marquee]:focus-visible {
+  outline: 2px solid var(--color-on-surface);
+  outline-offset: 4px;
+}
+
+[data-marquee-track] {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+/* The trailing space makes each copy exactly half of the track. */
+[data-marquee-list] {
+  display: flex;
+  gap: var(--spacing-gutter-md);
+  padding-inline-end: var(--spacing-gutter-md);
+}
+
+[data-marquee]:hover [data-marquee-track],
+[data-marquee]:focus [data-marquee-track] {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* RoleRoll: every role shares one line. Only the last shows until GSAP runs. */
+[data-role-slot] {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  cursor: pointer;
+}
+
+[data-role] {
+  grid-area: 1 / 1;
+}
+
+[data-role]:not(:last-child) {
+  visibility: hidden;
 }
 
 /* PageTransition: old page out, then new page in. Root is everything unnamed. */

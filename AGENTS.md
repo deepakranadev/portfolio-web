@@ -65,7 +65,7 @@ CLI-generated files in `packages/ui/src/components` are exempt; do not split the
 
 - Use `useGSAP()` from `@gsap/react` in `"use client"` components, never `useEffect`, and always pass `{ scope: ref }`. It reverts animations and ScrollTriggers on unmount.
 - Wrap animations created later (events, timers) in `contextSafe()`. Remove manual listeners in the returned cleanup, and destroy Lenis and its ticker callback there too.
-- Create motion only inside the `no-preference` query. With reduced motion, content is visible in its final state and Lenis is off. Never hide content in CSS that only GSAP reveals.
+- Create motion only inside the `no-preference` query, except `Marquee` (see `docs/MOTION_SPEC.md`). With reduced motion, content is visible in its final state and Lenis is off. Never hide content in CSS that only GSAP reveals; `data-hero-item` is the one exception and has a CSS failsafe.
 - CSS transitions need `motion-reduce:` handling. Durations and easings come from `docs/design.md`: no decorative loops, no layout shift.
 
 ```tsx

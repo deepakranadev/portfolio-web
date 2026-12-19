@@ -32,17 +32,17 @@ TypeScript alone cannot check JSON unions such as project status, so the schema 
 
 ### Shape
 
-| Key            | Fields                                                                   |
-| -------------- | ------------------------------------------------------------------------ |
-| `meta`         | `title`, `description`                                                   |
-| `person`       | `name`, `role`, `email`, `links[]` (`label`, `url`), optional `portrait` |
-| `hero`         | `headline`, `body`, `cta`                                                |
-| `projects[]`   | See below. Array order is display order                                  |
-| `skills[]`     | `group`, `items[]`                                                       |
-| `about`        | `paragraphs[]`                                                           |
-| `experience[]` | `organisation`, `role`, `start`, `end`, `summary` (optional)             |
-| `education[]`  | `institution`, `qualification`, `start`, `end`                           |
-| `contact`      | `heading`, `body`                                                        |
+| Key            | Fields                                                            |
+| -------------- | ----------------------------------------------------------------- |
+| `meta`         | `title`, `description`                                            |
+| `person`       | `name`, `email`, `links[]` (`label`, `url`), optional `portrait`  |
+| `hero`         | `roles[]`, `headline`, `body`, `cta`, `image` (a real screenshot) |
+| `projects[]`   | See below. Array order is display order                           |
+| `skills[]`     | `group`, `items[]`. A new technology also needs an icon           |
+| `craft[]`      | `title`, `body`. Facts must come from `caseStudy` or `stack`      |
+| `about`        | `paragraphs[]`                                                    |
+| `experience[]` | `organisation`, `role`, `summary`, `start`, `end`                 |
+| `education[]`  | `institution`, `qualification`, `summary`, `start`, `end`         |
 
 **Project**
 
@@ -246,7 +246,7 @@ This is the proposed first version. Items in section 6 need confirming before la
 
 ## 4. Pages
 
-**Landing:** hero, selected work, skills, about with experience and education, contact. The mock's "Engineering Craft" section is cut because the case studies already show it.
+**Landing:** hero, technologies (from `skills`), selected work, engineering craft, about with experience and education. The contact footer is on every page. Engineering craft names one concrete example per skill group, taken from the case studies.
 
 **Case study** (`/work/<slug>`): name, summary, status and stack; image if there is one; problem; what I built; three decisions; what's unfinished; next project.
 

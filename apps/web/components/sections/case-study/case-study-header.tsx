@@ -18,7 +18,6 @@ export function CaseStudyHeader({ project }: CaseStudyHeaderProps) {
       <div className="mt-gutter-xl grid gap-gutter-xl lg:grid-cols-12 lg:items-end lg:gap-gutter-lg">
         <div className="lg:col-span-7">
           <SplitHeadline
-            as="h1"
             trigger="page-enter"
             className="font-display text-display-xl-mobile md:text-display-xl"
           >

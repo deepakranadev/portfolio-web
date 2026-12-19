@@ -1,4 +1,5 @@
 import { PageTransition } from "@workspace/motion/page-transition"
+import { RevealOnScroll } from "@workspace/motion/reveal-on-scroll"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -35,7 +36,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   return (
     <PageTransition>
       <main>
-        <CaseStudy project={project} nextProject={getNextProject(slug)} />
+        <RevealOnScroll>
+          <CaseStudy project={project} nextProject={getNextProject(slug)} />
+        </RevealOnScroll>
       </main>
     </PageTransition>
   )

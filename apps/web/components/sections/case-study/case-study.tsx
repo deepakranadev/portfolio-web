@@ -32,7 +32,7 @@ export function CaseStudy({ project, nextProject }: CaseStudyProps) {
           >
             <ProjectMediaSwitcher
               media={media}
-              sizes="(min-width: 1200px) 1104px, 100vw"
+              sizes="(min-width: 1920px) 1656px, 100vw"
             />
           </RevealMask>
         ))}
@@ -43,6 +43,7 @@ export function CaseStudy({ project, nextProject }: CaseStudyProps) {
         className="grid gap-gutter-md border-t py-section lg:grid-cols-12 lg:gap-gutter-lg"
       >
         <h2
+          data-reveal
           id="unfinished-title"
           className="font-display text-headline-md lg:col-span-4"
         >

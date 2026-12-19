@@ -7,6 +7,7 @@ export function CaseStudyDecisions({ decisions }: CaseStudyDecisionsProps) {
       className="grid gap-gutter-xl border-t py-section lg:grid-cols-12 lg:gap-gutter-lg"
     >
       <h2
+        data-reveal
         id="decisions-title"
         className="font-display text-headline-lg-mobile md:text-headline-lg lg:col-span-4"
       >
@@ -16,6 +17,7 @@ export function CaseStudyDecisions({ decisions }: CaseStudyDecisionsProps) {
         {decisions.map((decision) => (
           <div
             key={decision.title}
+            data-reveal
             className="grid gap-gutter-sm border-t py-gutter-xl md:grid-cols-[2fr_3fr] md:gap-gutter-lg"
           >
             <h3 className="font-display text-title-md text-balance">

@@ -4,12 +4,30 @@
     "description": "Full-stack software engineer working in TypeScript, React and Node.js. Case studies of OpenLoby, TermLedger and ShortForge."
   },
   "person": {
-    "name": "Deepak Rana"
+    "name": "Deepak Rana",
+    "email": "connectwithdeepakrana@gmail.com",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/deepakranadev"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/deepak-rana"
+      }
+    ]
   },
   "hero": {
+    "roles": ["Gamer", "Founder", "Developer", "Deepak"],
     "headline": "I build web products from interface to database.",
     "body": "I'm Deepak Rana, a full-stack software engineer. I work mainly in TypeScript, React and Node.js.",
-    "cta": "See my work"
+    "cta": "See my work",
+    "image": {
+      "src": "/images/openloby-standings.png",
+      "alt": "OpenLoby standings screen with sample tournament data: teams ranked by placement points and finishes.",
+      "width": 1024,
+      "height": 768
+    }
   },
   "projects": [
     {
@@ -163,6 +181,79 @@
         ],
         "unfinished": "Scheduled posting to Instagram is not finished. The working output is a video file."
       }
+    }
+  ],
+  "skills": [
+    {
+      "group": "Interface",
+      "items": ["TypeScript", "React", "Next.js", "Tailwind CSS"]
+    },
+    {
+      "group": "Backend and data",
+      "items": ["Node.js", "PostgreSQL", "Prisma", "Supabase"]
+    },
+    {
+      "group": "Testing",
+      "items": ["Vitest", "Playwright"]
+    }
+  ],
+  "craft": [
+    {
+      "title": "Interface",
+      "body": "OpenLoby autosaves results while the organiser types. Every write for a match goes through one queue, so a late autosave cannot overwrite a finalised match."
+    },
+    {
+      "title": "Backend and data",
+      "body": "TermLedger saves each Shopify event ID under a unique database constraint before processing it, so a webhook that arrives twice is acknowledged and ignored."
+    },
+    {
+      "title": "Testing",
+      "body": "OpenLoby uses Vitest and Playwright. TermLedger uses Vitest."
+    }
+  ],
+  "about": {
+    "paragraphs": [
+      "I'm a software engineer at Pennep, where I started as an intern and moved into a full-time role. I graduated in 2026 with a B.Tech in computer science, specialising in IoT, cybersecurity and blockchain.",
+      "Outside work I competed in BGMI from 2021 to 2025 and founded OTR Esports in April 2022. OpenLoby comes from that world."
+    ]
+  },
+  "experience": [
+    {
+      "organisation": "Pennep",
+      "role": "Software Engineer",
+      "start": "2026-07",
+      "end": null,
+      "summary": "I moved into this full-time role after a six-month internship."
+    },
+    {
+      "organisation": "Pennep",
+      "role": "Software Engineer Intern",
+      "start": "2026-01",
+      "end": "2026-07",
+      "summary": "A full-time, six-month internship in the final year of my degree."
+    },
+    {
+      "organisation": "OTR Esports",
+      "role": "Founder",
+      "start": "2022-04",
+      "end": null,
+      "summary": "I founded OTR Esports while competing in BGMI."
+    },
+    {
+      "organisation": "BGMI",
+      "role": "Competitive player",
+      "start": "2021",
+      "end": "2025",
+      "summary": "I competed in BGMI esports. OpenLoby, my points table app, comes from that world."
+    }
+  ],
+  "education": [
+    {
+      "institution": "AIMETC Jalandhar",
+      "qualification": "B.Tech CSE",
+      "start": "2022",
+      "end": "2026",
+      "summary": "I specialised in IoT, cybersecurity and blockchain."
     }
   ]
 }

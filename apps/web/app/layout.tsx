@@ -7,9 +7,13 @@ import {
 
 import "@workspace/ui/globals.css"
 import "@workspace/motion/styles.css"
+import { IntroLoader } from "@workspace/motion/intro-loader"
 import { SmoothScrollProvider } from "@workspace/motion/smooth-scroll-provider"
 import { cn } from "@workspace/ui/lib/utils"
 
+import { QuickNav } from "@/components/quick-nav/quick-nav"
+import { getQuickNavGroups } from "@/components/quick-nav/quick-nav.utils"
+import { SiteFooter } from "@/components/site-footer/site-footer"
 import { SiteHeader } from "@/components/site-header/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
 import { site } from "@/content/site.utils"
@@ -48,11 +52,14 @@ export default function RootLayout({
       )}
     >
       <body>
+        <IntroLoader />
         <ThemeProvider forcedTheme="dark">
           <SmoothScrollProvider>
             <SiteHeader name={site.person.name} />
             {children}
+            <SiteFooter email={site.person.email} links={site.person.links} />
           </SmoothScrollProvider>
+          <QuickNav groups={getQuickNavGroups(site.projects)} />
         </ThemeProvider>
       </body>
     </html>

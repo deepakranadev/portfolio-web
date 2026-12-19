@@ -42,7 +42,7 @@ A disciplined three-role typographic hierarchy: **Red Hat Display** for massive,
 typography:
   display-xl:
     fontFamily: "Red Hat Display"
-    fontSize: 72px
+    fontSize: clamp(72px, 5vw, 96px)
     fontWeight: 700
     lineHeight: 74px
     letterSpacing: -2.2px
@@ -104,7 +104,7 @@ typography:
 
 ## Layout & Spacing
 
-Desktop-first editorial grid (`max-width: 1200px`, 12 columns, `24px` gutters, `48px` horizontal page padding) with generous vertical section rhythm (`96px`–`120px` between major bands). Asymmetric splits (e.g., 7/5 or 5/7) create editorial tension without crowding.
+Desktop-first editorial grid (`max-width: 1920px`, 12 columns, `24px` gutters, horizontal page padding of `6.9vw` between `48px` and `132px`, so content fills about 86% of a desktop screen) with generous vertical section rhythm (`96px`–`120px` between major bands). Asymmetric splits (e.g., 7/5 or 5/7) create editorial tension without crowding.
 
 ```yaml
 spacing:
@@ -114,7 +114,7 @@ spacing:
   gutter-lg: 24px
   gutter-xl: 32px
   section: 96px
-  page-margin: 48px
+  page-margin: clamp(48px, 6.9vw, 132px)
 ```
 
 ## Elevation & Depth
@@ -136,16 +136,17 @@ rounded:
 
 ## Motion & Micro-interaction
 
-One easing curve, `cubic-bezier(0.2, 0, 0, 1)`, at five durations. Color, border, and opacity states change in `120ms`; content enters in `200ms`. Longer motion is reserved for headline reveals, focal media reveals and page transitions. No decorative looping animations, no glowing pulses, and no layout-shifting transforms. Full rules, including reduced motion, are in `docs/MOTION_SPEC.md`.
+One default easing curve, `cubic-bezier(0.2, 0, 0, 1)`, with `power4.out` and `power3.out` for entrances only. Color, border, and opacity states change in `120ms`. Longer motion is reserved for the once-per-session intro, headline and scroll reveals, focal media, diagram lines and page transitions. No decorative looping animations apart from the Technologies marquee, no blur, no springs, no glowing pulses, and no layout-shifting transforms. Full rules, including reduced motion, are in `docs/MOTION_SPEC.md`.
 
 ```yaml
 motion:
   easing: cubic-bezier(0.2, 0, 0, 1)
   state-change: 120ms
   surface-enter: 200ms
+  scroll-reveal: 450ms
   focal-media-reveal: 480ms
   page-transition: 600ms
-  headline-reveal: 700ms
+  headline-reveal: 550ms
 ```
 
 ## Voice & Content Strategy

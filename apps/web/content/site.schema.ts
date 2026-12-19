@@ -3,6 +3,34 @@ import * as z from "zod"
 const text = z.string().trim().min(1)
 const webUrl = z.url({ protocol: /^https$/ })
 
+/** Each needs an icon in technology-icon.utils.ts; a missing one fails typecheck. */
+const technologySchema = z.enum([
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Tailwind CSS",
+  "Node.js",
+  "PostgreSQL",
+  "Prisma",
+  "Supabase",
+  "Vitest",
+  "Playwright",
+])
+
+const dateSchema = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, {
+  error: "Dates are YYYY or YYYY-MM",
+})
+
+/** Compares at the coarser precision, so "2022-04" to "2022" is valid. */
+function endsAfterStart({ start, end }: { start: string; end: string | null }) {
+  if (end === null) return true
+  const precision = Math.min(start.length, end.length)
+  return end.slice(0, precision) >= start.slice(0, precision)
+}
+
+const period = { start: dateSchema, end: dateSchema.nullable() }
+const periodError = { error: "end is before start", path: ["end"] }
+
 const statusSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("in-development") }),
   z.strictObject({ kind: z.literal("live"), url: webUrl }),
@@ -60,8 +88,20 @@ const projectSchema = z.strictObject({
 
 export const siteSchema = z.strictObject({
   meta: z.strictObject({ title: text, description: text }),
-  person: z.strictObject({ name: text }),
-  hero: z.strictObject({ headline: text, body: text, cta: text }),
+  person: z.strictObject({
+    name: text,
+    email: z.email(),
+    links: z.array(z.strictObject({ label: text, url: webUrl })),
+    portrait: imageSchema.optional(),
+  }),
+  hero: z.strictObject({
+    /** Rolled through after "I am". The last one stays. */
+    roles: z.array(text).min(1),
+    headline: text,
+    body: text,
+    cta: text,
+    image: imageSchema,
+  }),
   projects: z
     .array(projectSchema)
     .min(1)
@@ -71,4 +111,33 @@ export const siteSchema = z.strictObject({
         projects.length,
       { error: "Project slugs must be unique" }
     ),
+  skills: z
+    .array(
+      z.strictObject({ group: text, items: z.array(technologySchema).min(1) })
+    )
+    .min(1),
+  craft: z.array(z.strictObject({ title: text, body: text })).min(1),
+  about: z.strictObject({ paragraphs: z.array(text).min(1) }),
+  experience: z
+    .array(
+      z
+        .strictObject({
+          organisation: text,
+          role: text,
+          summary: text,
+          ...period,
+        })
+        .refine(endsAfterStart, periodError)
+    )
+    .min(1),
+  education: z.array(
+    z
+      .strictObject({
+        institution: text,
+        qualification: text,
+        summary: text,
+        ...period,
+      })
+      .refine(endsAfterStart, periodError)
+  ),
 })

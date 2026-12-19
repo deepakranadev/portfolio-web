@@ -30,6 +30,12 @@
     "./smooth-scroll-provider": "./src/smooth-scroll-provider.tsx",
     "./split-headline": "./src/split-headline.tsx",
     "./reveal-mask": "./src/reveal-mask.tsx",
+    "./marquee": "./src/marquee.tsx",
+    "./role-roll": "./src/role-roll.tsx",
+    "./intro-loader": "./src/intro-loader.tsx",
+    "./hero-rise": "./src/hero-rise.tsx",
+    "./reveal-on-scroll": "./src/reveal-on-scroll.tsx",
+    "./draw-lines": "./src/draw-lines.tsx",
     "./page-transition": "./src/page-transition.tsx"
   }
 }

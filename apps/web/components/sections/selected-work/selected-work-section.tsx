@@ -1,5 +1,3 @@
-import { SplitHeadline } from "@workspace/motion/split-headline"
-
 import type { SelectedWorkSectionProps } from "./selected-work-section.types"
 import { WorkList, WorkListItem } from "./work-list"
 import { WorkRow } from "./work-row"
@@ -15,14 +13,13 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
       className="mx-auto w-full max-w-page px-gutter-lg pb-section md:px-page-margin md:pb-30"
     >
       <div className="border-t pt-section">
-        <SplitHeadline
-          as="h2"
-          trigger="scroll"
+        <h2
+          data-reveal
           id="work-title"
           className="font-display text-headline-lg-mobile md:text-headline-lg"
         >
           Selected work
-        </SplitHeadline>
+        </h2>
         <div className="mt-gutter-xl">
           <WorkList initialSlug={first.slug}>
             {projects.map((project) => (

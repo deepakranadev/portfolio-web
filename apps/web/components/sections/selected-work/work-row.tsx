@@ -1,3 +1,5 @@
+import { RevealMask } from "@workspace/motion/reveal-mask"
+import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { ViewTransition } from "react"
 
@@ -11,11 +13,12 @@ import { getProjectHref } from "@/content/project.utils"
 import type { WorkRowProps } from "./selected-work-section.types"
 
 const PREVIEW_SIZES =
-  "(min-width: 1200px) 644px, (min-width: 1024px) 55vw, 100vw"
+  "(min-width: 1920px) 966px, (min-width: 1024px) 51vw, 100vw"
 
 /**
  * Below `lg` each preview sits under its own row. From `lg` the previews share
- * one frame beside the list, and only the active one is visible.
+ * one frame beside the list, and only the active one is visible. Switching
+ * crossfades the frames while their content slides up.
  */
 export function WorkRow({ project }: WorkRowProps) {
   const href = getProjectHref(project.slug)
@@ -24,11 +27,21 @@ export function WorkRow({ project }: WorkRowProps) {
     <>
       <Link
         href={href}
-        className="block py-gutter-lg outline-offset-4 outline-ring focus-visible:outline-2 lg:mr-gutter-xl lg:h-full"
+        data-reveal
+        className="group/link relative block py-gutter-lg outline-offset-4 outline-ring focus-visible:outline-2 lg:mr-gutter-xl lg:h-full"
       >
+        {/* Draws over the row's hairline, as far as the preview. */}
+        <span
+          aria-hidden
+          className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-on-surface transition-[scale] duration-mask group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100 motion-reduce:transition-none lg:-right-gutter-xl lg:group-data-active/work:scale-x-100"
+        />
         <div className="flex items-baseline justify-between gap-gutter-md">
           <h3 className="font-display text-headline-md transition-[color] motion-reduce:transition-none lg:text-on-surface-muted lg:group-data-active/work:text-on-surface">
             {project.name}
+            <ArrowRight
+              aria-hidden
+              className="ml-gutter-md inline size-5 -translate-x-2 opacity-0 transition-[translate,opacity] duration-enter group-hover/link:translate-x-0 group-hover/link:opacity-100 group-focus-visible/link:translate-x-0 group-focus-visible/link:opacity-100 motion-reduce:transition-none"
+            />
           </h3>
           <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums transition-[color] motion-reduce:transition-none lg:group-data-active/work:text-vermilion">
             {project.year}
@@ -50,11 +63,13 @@ export function WorkRow({ project }: WorkRowProps) {
           share="morph"
           default="none"
         >
-          <div className="h-full">
-            <ProjectMediaSwitcher
-              media={getPreviewMedia(project)}
-              sizes={PREVIEW_SIZES}
-            />
+          <div className="h-full transition-[translate] duration-mask motion-reduce:transition-none lg:translate-y-gutter-lg lg:group-data-active/work:translate-y-0">
+            <RevealMask className="h-full">
+              <ProjectMediaSwitcher
+                media={getPreviewMedia(project)}
+                sizes={PREVIEW_SIZES}
+              />
+            </RevealMask>
           </div>
         </ViewTransition>
       </Link>

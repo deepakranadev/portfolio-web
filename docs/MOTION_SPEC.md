@@ -6,133 +6,75 @@ Checked against the installed versions: GSAP 3.15.1, `@gsap/react` 2.1.2, Lenis 
 
 ## 1. Principles
 
-1. Motion does one of three jobs: confirm an input, introduce a heading, or connect two pages. Anything else is cut. `RevealMask` (section 5) is the single named exception.
+1. The choreography has one story: the curtain lifts, the headline arrives, the copy follows, and the diagrams draw themselves as they are reached. Anything that does not serve it is cut.
 2. Content is readable without motion, without JavaScript, and if a script fails.
-3. Everything plays once. No loops, marquees, parallax, or scroll-scrubbed effects. The scrolling "Technologies" strip in the reference mock becomes a static list.
-4. Animate `transform` and `opacity` only, plus colour and border on state changes. Nothing may shift layout.
+3. Everything plays once. No parallax, scrubbing, blur or springs. The one loop is `Marquee` from `@workspace/motion/marquee`, used only for Technologies: CSS `translate3d`, `linear`, 40s, paused on hover and focus. It moves even with reduced motion, by the owner's decision of 19 December 2026.
+4. Animate `transform`, `opacity` and SVG `stroke-dashoffset` only, plus colour and border on state changes. Nothing may shift layout.
 
-## 2. One curve
+## 2. Easing
 
-`cubic-bezier(0.2, 0, 0, 1)`, named **kestrel**. It moves early and settles slowly.
+| Name              | Value                        | Use                                                 |
+| ----------------- | ---------------------------- | --------------------------------------------------- |
+| kestrel (default) | `cubic-bezier(0.2, 0, 0, 1)` | Masks, diagram lines, previews, pages, hover, focus |
+| `EASE.lift`       | `power4.out`                 | Curtain, headline lines, role roll                  |
+| `EASE.rise`       | `power3.out`                 | Hero copy and scroll reveals                        |
+| `EASE.sweep`      | `power2.inOut`               | The intro's vermilion line only                     |
 
-| Where | How                                                                                    |
-| ----- | -------------------------------------------------------------------------------------- |
-| CSS   | `--ease-kestrel: cubic-bezier(0.2, 0, 0, 1)`                                           |
-| GSAP  | `CustomEase.create("kestrel", "0.2,0,0,1")`, then `gsap.defaults({ ease: "kestrel" })` |
-
-- No other easing: no `power*`, `expo`, `back`, `elastic`, `ease-out`, or spring.
-- Register plugins and create the ease once, in a single client module that every GSAP component imports from.
-- Lenis uses `lerp`, which is input smoothing and not an easing curve. It is the only exception.
+- No other easing: no `expo`, `back`, `elastic`, `bounce` or spring.
+- Values live in `@workspace/design-tokens/motion`. Plugins and kestrel are registered once, in `@workspace/motion/gsap`.
+- Lenis uses `lerp`, which is input smoothing and not an easing curve.
 
 ## 3. Duration tiers
 
-| Token               | Value | Use                                                |
-| ------------------- | ----- | -------------------------------------------------- |
-| `--duration-state`  | 120ms | Hover, focus, press, colour, border                |
-| `--duration-enter`  | 200ms | Content fades, project preview swap, page fade-in  |
-| `--duration-mask`   | 480ms | `RevealMask` on below-the-fold flagship media only |
-| `--duration-page`   | 600ms | Project image morph between pages                  |
-| `--duration-reveal` | 700ms | Headline line reveals                              |
+| Token               | Value | Use                                                        |
+| ------------------- | ----- | ---------------------------------------------------------- |
+| `--duration-state`  | 120ms | Hover, focus, press, colour, border                        |
+| `--duration-enter`  | 200ms | Preview crossfade, row arrow, page fade-in                 |
+| `--duration-rise`   | 450ms | Hero copy and scroll reveals                               |
+| `--duration-mask`   | 480ms | Curtain lift, `RevealMask`, diagram lines, role roll, rows |
+| `--duration-reveal` | 550ms | Headline line reveals                                      |
+| `--duration-page`   | 600ms | Project image morph between pages                          |
 
-Line stagger is 60ms, capped at 180ms total. No other durations.
+The stagger is 80ms everywhere. The intro sweep is 600ms. Exits take 120ms. Focus rings appear instantly.
 
-Exits take 120ms. Focus rings appear instantly.
+## 4. Landing entrance
 
-## 4. SplitText reveals
+| Step | What                                                  | Component       |
+| ---- | ----------------------------------------------------- | --------------- |
+| 1    | 1px vermilion line crosses an obsidian curtain, 600ms | `IntroLoader`   |
+| 2    | Curtain lifts, `translateY(-100%)`, 480ms             | `IntroLoader`   |
+| 3    | Headline lines rise from a mask, 550ms, 80ms apart    | `SplitHeadline` |
+| 3    | Role rolls through the list and stays on the last     | `RoleRoll`      |
+| 4    | Subcopy, then the button: 16px rise and fade, 450ms   | `HeroRise`      |
 
-**Where:** the landing headline, each landing section's `h2`, and the case study `h1`. Never body copy, labels, links, buttons, or case study subheadings.
+**The curtain** plays once per session (`sessionStorage`), only on a first load of `/` without an anchor. An inline script decides before first paint by setting `<html data-intro>`; `lib/intro.ts` lists its states. The page is fully rendered underneath. Lenis is stopped until the curtain clears. If GSAP never starts, CSS removes it after 3s.
 
-**How:** split by line and slide each line up from behind a mask.
+**The role roll** shows the last role in the HTML, rolls once, and replays on click.
 
-```tsx
-SplitText.create(heading, {
-  type: "lines",
-  mask: "lines",
-  linesClass: "reveal-line",
-  autoSplit: true,
-  aria: "auto",
-  onSplit: (self) =>
-    gsap.from(self.lines, {
-      yPercent: 100,
-      duration: 0.7,
-      stagger: Math.min(0.06, 0.18 / Math.max(1, self.lines.length - 1)),
-      onComplete: () => self.revert(),
-    }),
-})
-```
+**Entrances wait** for the curtain through `useHeroEntrance`. It is the only place CSS may hide content, through `data-hero-item`, and the CSS failsafe shows it again after 1.5s (4s under the curtain). Never hide something the reader has already seen.
 
-The `stagger` expression applies the 180ms cap. For section headings, add the ScrollTrigger from section 5 to the same tween.
+**Headlines** are the landing and case study `h1` only, split by line with `autoSplit`, `aria: "auto"` and a revert at the end. `.reveal-line` has padding for descenders.
 
-- **Lines only.** No character or word splitting.
-- **`autoSplit: true`** re-splits when fonts load or the width changes. Create the animation inside `onSplit` and **return it**, so GSAP can clean it up and keep it in sync.
-- **Revert when finished**, so the heading returns to plain text and wraps normally.
-- **`aria: "auto"`** keeps the heading readable as one string. It is safe here because only real headings are split. Headings that contain links are not split.
-- **Descenders:** the display line height is tight enough for the mask to clip "g" and "p". Give `.reveal-line` a small bottom padding with an equal negative margin, and check with real copy.
+The hero image is never animated: it is the likely LCP element. Load it with `loading="eager"` and `fetchPriority="high"`, not the deprecated `priority`.
 
-### First-load headline
+## 5. Scroll
 
-The landing `h1` is server-rendered, so it would flash visible and then hide when GSAP starts. It is the one element CSS may hide, and only with a fallback that does not depend on JavaScript:
+Every trigger starts at `"top 80%"` and runs once. No `scrub`, `pin`, `snap` or committed `markers`.
 
-```css
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-hero-title]:not([data-ready]) {
-    opacity: 0;
-    animation: hero-failsafe 1ms 1500ms forwards;
-  }
-}
-@keyframes hero-failsafe {
-  to {
-    opacity: 1;
-  }
-}
-```
+| Motion                                                       | Where                                                    | Component        |
+| ------------------------------------------------------------ | -------------------------------------------------------- | ---------------- |
+| 24px rise and fade, 450ms                                    | Section headings and hairline rows, marked `data-reveal` | `RevealOnScroll` |
+| Content slides up inside its still frame, 480ms              | Selected work previews, case study visuals               | `RevealMask`     |
+| Lines draw by `stroke-dashoffset`, 480ms, one step per 240ms | Every project diagram, after its mask                    | `DrawLines`      |
 
-- GSAP sets `data-ready` in the same step that it creates the split.
-- If the fallback has already shown the headline, set `data-ready` and skip the reveal. Never hide text the reader has seen.
-- The case study `h1` uses the same attribute.
-- Measure LCP with and without the reveal. If the reveal pushes LCP past 2.5s on a throttled mobile profile, the landing headline becomes static.
+- **Skip anything already on screen** when the trigger is created. It stays visible with no animation.
+- `RevealOnScroll` is mounted once per page. Hide with `opacity`, never `visibility`, so links stay focusable. Focus shows an item at once.
+- Never put `data-reveal` on the `li` of Selected work: a transform there would capture the preview, which is positioned from the list.
+- Diagram lines are `Connector`s. `step` sets the order, and the vermilion line is where the story lands. A covered preview draws the first time it is shown, through `DrawGate`.
+- Images have fixed dimensions, so trigger positions do not move. Triggers belong to the page, never to the layout, so they are rebuilt on every navigation.
+- In a `gsap.matchMedia()` callback, add later animations to that callback's own context, never an outer one. The two would contain each other and cleanup would not end.
 
-## 5. ScrollTrigger
-
-| Setting                | Rule                                                                |
-| ---------------------- | ------------------------------------------------------------------- |
-| `start`                | `"top 80%"`                                                         |
-| `once`                 | `true`, always                                                      |
-| `scrub`, `pin`, `snap` | Not used. Use CSS `position: sticky` if something must stay in view |
-| `markers`              | Never committed                                                     |
-
-- Only three things use it: `h2` line reveals, a 200ms opacity fade on standard images and section bodies, and `RevealMask` on below-the-fold flagship media.
-- One trigger per section, created in page order. No per-item triggers in lists.
-- **Skip anything already on screen** when the trigger is created, such as after an anchor link, reload or Back. It stays visible with no animation.
-- Images have fixed `width` and `height` or an aspect ratio, so trigger positions do not move. Call `ScrollTrigger.refresh()` only after a layout change that is not a resize.
-- Keyboard focus must never land on invisible content. If focus enters an unrevealed section, finish its animation immediately.
-
-### RevealMask: the one exception
-
-`RevealMask` from `@workspace/motion/reveal-mask` slides media up from behind its own frame. It introduces neither a heading nor a page, so it is allowed by name, and only for flagship media below the fold:
-
-- the primary image of a Selected Work project
-- a case study's main visuals, except the hero at the top of the page
-
-Every other image and every section uses the 200ms fade.
-
-- **How:** the frame has `overflow: hidden` and the content moves from `translateY(100%)` to `0`. Transform only, never `clip-path`.
-- **Timing:** 480ms (`--duration-mask`) on the kestrel curve, once.
-- The other rules in this section apply, so media already on screen when the page loads appears without the reveal.
-
-### Above-the-fold media: never animated on load
-
-The landing hero preview and the case study hero are static and visible in the first paint. The headline owns the entrance. Never wrap them in `RevealMask`, fade them in, or hide them in CSS. The case study hero still takes part in the page morph (section 6).
-
-Each page has at most one such image. Load it early, because it is the likely LCP element:
-
-```tsx
-<Image loading="eager" fetchPriority="high" sizes="..." />
-```
-
-- Set both: `fetchPriority` alone does not turn off lazy loading.
-- Do not use `priority`, which is deprecated in Next.js 16.
-- Every other image keeps the default lazy loading.
+**Selected work:** switching crossfades the frames in 200ms while the new content slides up 24px in 480ms. The active row's hairline draws across and its arrow slides in.
 
 ## 6. Page transitions
 
@@ -165,13 +107,15 @@ Use React's `<ViewTransition>`, which Next.js 16 supports without configuration.
 
 With `prefers-reduced-motion: reduce`:
 
-| Motion                     | Behaviour                                                          |
-| -------------------------- | ------------------------------------------------------------------ |
-| Headline reveals           | SplitText is never created. Heading is plain and visible           |
-| Scroll fades, `RevealMask` | No ScrollTriggers. Content is visible                              |
-| Page transitions           | Instant swap: 0s duration and delay on every `::view-transition-*` |
-| Hover and focus            | Colour still changes, instantly (`motion-reduce:transition-none`)  |
-| Lenis                      | Not created                                                        |
+| Motion                          | Behaviour                                                            |
+| ------------------------------- | -------------------------------------------------------------------- |
+| Intro                           | Never shown                                                          |
+| Headline, role roll, hero copy  | Plain and visible. The role is the last one and a click does nothing |
+| Scroll reveals, masks, diagrams | No ScrollTriggers. Content is visible and lines are complete         |
+| Page transitions                | Instant swap: 0s duration and delay on every `::view-transition-*`   |
+| Hover and focus                 | Changes instantly (`motion-reduce:transition-none`)                  |
+| Lenis                           | Not created                                                          |
+| Marquee                         | Still moves. See section 1                                           |
 
 - All GSAP and Lenis setup goes inside `gsap.matchMedia()` with `(prefers-reduced-motion: no-preference)`.
 - Changing the setting while the page is open takes effect without a reload.
@@ -185,10 +129,10 @@ With `prefers-reduced-motion: reduce`:
 
 ## 10. Done means
 
-- [ ] Only the kestrel curve and the five durations appear in the code
+- [ ] Only the easings and durations in sections 2 and 3 appear in the code, apart from the marquee
 - [ ] With JavaScript off, every page is complete and readable
-- [ ] With the GSAP bundle blocked, the headline appears within about 1.5s
-- [ ] With reduced motion on, nothing moves and nothing is missing
+- [ ] With the GSAP bundle blocked, the curtain goes after 3s and the hero appears by 4s
+- [ ] With reduced motion on, nothing moves except the Technologies marquee, and nothing is missing
 - [ ] No console errors when navigating back and forth quickly
 - [ ] Reload halfway down the page: visible content does not disappear and replay
 - [ ] Headings re-wrap correctly when resized from 1440px to 360px during and after a reveal

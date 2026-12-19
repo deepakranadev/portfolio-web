@@ -1,5 +1,6 @@
 "use client"
 
+import { DrawGate } from "@workspace/motion/draw-lines"
 import { createContext, use, useMemo, useState } from "react"
 
 import type {
@@ -35,15 +36,16 @@ export function WorkListItem({ slug, children }: WorkListItemProps) {
   if (!context) throw new Error("WorkListItem must be used inside WorkList")
 
   const { activeSlug, activate } = context
+  const isActive = slug === activeSlug
 
   return (
     <li
-      data-active={slug === activeSlug ? "" : undefined}
+      data-active={isActive ? "" : undefined}
       onPointerEnter={() => activate(slug)}
       onFocus={() => activate(slug)}
       className="group/work border-t lg:w-5/12 lg:flex-1"
     >
-      {children}
+      <DrawGate open={isActive}>{children}</DrawGate>
     </li>
   )
 }

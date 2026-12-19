@@ -21,7 +21,7 @@ export function CaseStudyHero({ slug, image }: CaseStudyHeroProps) {
           height={image.height}
           loading="eager"
           fetchPriority="high"
-          sizes="(min-width: 1200px) 1104px, 100vw"
+          sizes="(min-width: 1920px) 1656px, 100vw"
           className="h-auto w-full"
         />
       </ViewTransition>
