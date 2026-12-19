@@ -8,7 +8,7 @@ Checked against the installed versions: GSAP 3.15.1, `@gsap/react` 2.1.2, Lenis 
 
 1. The choreography has one story: the screen opens from its centre, the hero arrives piece by piece, each section follows as it is reached, and the diagrams draw themselves as they are reached. Anything that does not serve it is cut.
 2. Content is readable without motion, without JavaScript, and if a script fails.
-3. Everything plays once. No parallax, scrubbing or springs, and no blur except on the role wheel's unfocused words. Two loops are allowed, and both run even with reduced motion, by the owner's decision of 19 December 2026. `RoleRoll` turns the roles after "I am" like a wheel: 900ms `rotateX`, opacity and blur, 1.4s rest, paused on hover. The other is `Marquee` from `@workspace/motion/marquee`, used only for Technologies: CSS `translate3d`, `linear`, 40s, paused on hover and focus.
+3. Everything plays once. No parallax, scrubbing or springs, and no blur except on the role wheel's unfocused words. One loop is allowed: `Marquee` from `@workspace/motion/marquee`, used only for Technologies: CSS `translate3d`, `linear`, 40s, paused on hover and focus. `RoleRoll` turns the roles after "I am" like a wheel, once, and stays on the last: 900ms `rotateX`, opacity and blur, 1s rest. Both run even with reduced motion, by the owner's decision of 19 December 2026.
 4. Animate `transform`, `opacity` and SVG `stroke-dashoffset` only, plus colour and border on state changes. Nothing may shift layout.
 
 ## 2. Easing
@@ -37,7 +37,7 @@ Checked against the installed versions: GSAP 3.15.1, `@gsap/react` 2.1.2, Lenis 
 | `--duration-reveal` | 550ms | Headline line reveals                                       |
 | `--duration-page`   | 600ms | Project image morph between pages                           |
 | `--duration-wheel`  | 900ms | Role wheel turn                                             |
-| `DURATION.coast`    | 800ms | Marquee and role wheel gliding to a stop on hover, and back |
+| `DURATION.coast`    | 800ms | Marquee gliding to a stop on hover, and back                |
 
 The stagger is 120ms everywhere, so items arrive one by one. The intro's line and opening take 900ms. Exits take 120ms. Focus rings appear instantly.
 
@@ -52,7 +52,7 @@ The stagger is 120ms everywhere, so items arrive one by one. The intro's line an
 
 **The intro** plays once per session (`sessionStorage`) on a first load of `/` without an anchor, and on every load in development. An inline script decides before first paint by setting `<html data-intro>`; `lib/intro.ts` lists its states. The page is fully rendered underneath. Lenis is stopped until it clears. If GSAP never starts, CSS removes it after 3s. It also plays with reduced motion, by the owner's decision.
 
-**The role wheel** shows the first role in the HTML and starts turning when the intro clears.
+**The role wheel** shows the first role in the HTML, starts turning when the intro clears and stops on the last. It is a button that plays the turns again. Keep the automatic run under 5s (WCAG 2.2.2): more roles need a shorter `ROLE_HOLD`.
 
 **Entrances wait** for the intro through `useHeroEntrance`. It is the only place CSS may hide content, through `data-hero-item`, and the CSS failsafe shows it again after 1.5s (6s under the intro). Never hide something the reader has already seen. With reduced motion the parts fade in the same order without moving.
 
@@ -106,22 +106,23 @@ Use React's `<ViewTransition>`, which Next.js 16 supports without configuration.
 - Runs only when the pointer is fine. Touch devices use native scrolling.
 - Drive it from `gsap.ticker`, forward its `scroll` event to `ScrollTrigger.update`, and call `gsap.ticker.lagSmoothing(0)`.
 - On cleanup, remove the ticker callback and destroy the instance.
+- Call `useScrollLock(open)` in anything modal. CSS scroll locks do not stop Lenis.
 - If Lenis interferes with anchor links, route changes, find-in-page or keyboard scrolling, remove it. Nothing else depends on it.
 
 ## 8. Reduced motion
 
 With `prefers-reduced-motion: reduce`:
 
-| Motion                | Behaviour                                                                  |
-| --------------------- | -------------------------------------------------------------------------- |
-| Intro                 | Still plays. See section 4                                                 |
-| Headline, hero parts  | Fade in one by one, with no movement                                       |
-| Scroll reveals, masks | Fade in place, with no movement                                            |
-| Diagrams              | Still draw: nothing changes place                                          |
-| Page transitions      | Instant swap: 0s duration and delay on every `::view-transition-*`         |
-| Hover and focus       | Colours and opacity still fade. Previews and arrows do not slide           |
-| Lenis                 | A much shorter glide (`lerp` 0.2 instead of 0.09), by the owner's decision |
-| Marquee, role wheel   | Still move. See section 1                                                  |
+| Motion                | Behaviour                                                          |
+| --------------------- | ------------------------------------------------------------------ |
+| Intro                 | Still plays. See section 4                                         |
+| Headline, hero parts  | Fade in one by one, with no movement                               |
+| Scroll reveals, masks | Fade in place, with no movement                                    |
+| Diagrams              | Still draw: nothing changes place                                  |
+| Page transitions      | Instant swap: 0s duration and delay on every `::view-transition-*` |
+| Hover and focus       | Colours and opacity still fade. Previews and arrows do not slide   |
+| Lenis                 | Instant scrolling, with no glide. This is Lenis's own default      |
+| Marquee, role wheel   | Still move; the wheel stops after one run. See section 1           |
 
 - Reduced is not none: fades and colour changes stay, movement goes. Use `MOTION_CONDITIONS` for effects with a calmer version and `MOTION_ALLOWED` for ones that switch off.
 - Changing the setting while the page is open takes effect without a reload.

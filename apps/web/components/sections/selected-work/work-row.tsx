@@ -33,7 +33,7 @@ export function WorkRow({ project }: WorkRowProps) {
         {/* Draws over the row's hairline, as far as the preview. */}
         <span
           aria-hidden
-          className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-vermilion transition-[scale] duration-mask group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100 lg:-right-gutter-xl lg:group-data-active/work:scale-x-100"
+          className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-vermilion transition-[scale] duration-mask group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100 motion-reduce:transition-none lg:-right-gutter-xl lg:group-data-active/work:scale-x-100"
         />
         <div className="flex items-baseline justify-between gap-gutter-md">
           <h3 className="font-display text-headline-md transition-[color] lg:text-on-surface-muted lg:group-data-active/work:text-on-surface">

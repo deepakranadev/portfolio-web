@@ -9,13 +9,13 @@ import type { RoleRollProps } from "./role-roll.types"
 import { getWheelFaces, ROLE_HOLD } from "./role-roll.utils"
 
 /**
- * Turns the roles like a wheel, forever, once the intro has cleared. Hover
- * pauses it. It turns even with reduced motion, by the owner's decision
- * (docs/MOTION_SPEC.md). styles.css places each face from `--wheel-turn`.
- * The wheel is decoration: give assistive tech the roles as text beside it.
+ * Turns through the roles like a wheel, once, when the intro has cleared, and
+ * stays on the last one. Pressing it plays it again. It turns even with reduced
+ * motion, by the owner's decision (docs/MOTION_SPEC.md). styles.css places each
+ * face from `--wheel-turn`.
  */
 export function RoleRoll({ roles, className }: RoleRollProps) {
-  const wheelRef = useRef<HTMLSpanElement>(null)
+  const wheelRef = useRef<HTMLButtonElement>(null)
   const turnRef = useRef<gsap.core.Timeline | null>(null)
 
   useGSAP(
@@ -25,20 +25,23 @@ export function RoleRoll({ roles, className }: RoleRollProps) {
 
       return onIntroClear(() => {
         context.add(() => {
-          const timeline = gsap.timeline({ repeat: -1 })
-          roles.forEach((_, index) => {
+          const timeline = gsap.timeline()
+          // -1 is a copy of the last role. Only a replay starts from there, so
+          // it rolls on from where the wheel rests instead of jumping.
+          for (let turn = -1; turn < roles.length - 1; turn++) {
             timeline.fromTo(
               wheel,
-              { "--wheel-turn": index },
+              { "--wheel-turn": turn },
               {
-                "--wheel-turn": index + 1,
+                "--wheel-turn": turn + 1,
                 duration: DURATION.wheel,
                 ease: EASE.sweep,
                 immediateRender: false,
               },
-              `+=${ROLE_HOLD}`
+              turn === -1 ? 0 : `+=${ROLE_HOLD}`
             )
-          })
+          }
+          timeline.play(DURATION.wheel)
           turnRef.current = timeline
         })
       })
@@ -46,35 +49,31 @@ export function RoleRoll({ roles, className }: RoleRollProps) {
     { scope: wheelRef, dependencies: [roles], revertOnUpdate: true }
   )
 
-  const { contextSafe } = useGSAP({ scope: wheelRef })
-  const setSpeed = contextSafe((timeScale: number) => {
-    if (!turnRef.current) return
-    gsap.to(turnRef.current, {
-      timeScale,
-      duration: DURATION.coast,
-      ease: EASE.rise,
-      overwrite: true,
-    })
-  })
+  function replay() {
+    const timeline = turnRef.current
+    if (!timeline || timeline.isActive()) return
+    timeline.restart()
+  }
 
   return (
-    <span
+    <button
       ref={wheelRef}
-      aria-hidden
+      type="button"
+      aria-label={`${roles.at(-1)}, replay roles`}
       data-role-wheel=""
-      onPointerEnter={() => setSpeed(0)}
-      onPointerLeave={() => setSpeed(1)}
+      onClick={replay}
       className={className}
     >
       {getWheelFaces(roles).map(({ index, role }) => (
         <span
           key={index}
+          aria-hidden
           data-role=""
           style={{ "--face": index } as CSSProperties}
         >
           {role}
         </span>
       ))}
-    </span>
+    </button>
   )
 }

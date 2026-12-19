@@ -28,6 +28,7 @@
     "./styles.css": "./src/styles.css",
     "./gsap": "./src/lib/gsap.ts",
     "./smooth-scroll-provider": "./src/smooth-scroll-provider.tsx",
+    "./use-scroll-lock": "./src/lib/scroll-lock.ts",
     "./split-headline": "./src/split-headline.tsx",
     "./reveal-mask": "./src/reveal-mask.tsx",
     "./marquee": "./src/marquee.tsx",

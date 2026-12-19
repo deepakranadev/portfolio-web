@@ -10,12 +10,9 @@ import { IntroLoader } from "@workspace/motion/intro-loader"
 import { SmoothScrollProvider } from "@workspace/motion/smooth-scroll-provider"
 import { cn } from "@workspace/ui/lib/utils"
 
-import { QuickNav } from "@/components/quick-nav/quick-nav"
-import { getQuickNavGroups } from "@/components/quick-nav/quick-nav.utils"
 import { SiteFooter } from "@/components/site-footer/site-footer"
 import { SiteHeader } from "@/components/site-header/site-header"
 import { SkipLink } from "@/components/skip-link"
-import { ThemeProvider } from "@/components/theme-provider"
 import { site } from "@/content/site.utils"
 import { getRootMetadata } from "@/lib/metadata.utils"
 
@@ -46,7 +43,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn(
-        "font-sans antialiased",
+        "dark font-sans antialiased",
         fontDisplay.variable,
         fontBody.variable,
         fontMono.variable
@@ -57,15 +54,12 @@ export default function RootLayout({
           name={site.person.name}
           everyLoad={process.env.NODE_ENV === "development"}
         />
-        <ThemeProvider forcedTheme="dark">
-          <SmoothScrollProvider>
-            <SkipLink />
-            <SiteHeader name={site.person.name} />
-            {children}
-            <SiteFooter email={site.person.email} links={site.person.links} />
-          </SmoothScrollProvider>
-          <QuickNav groups={getQuickNavGroups(site.projects)} />
-        </ThemeProvider>
+        <SmoothScrollProvider>
+          <SkipLink />
+          <SiteHeader name={site.person.name} projects={site.projects} />
+          {children}
+          <SiteFooter email={site.person.email} links={site.person.links} />
+        </SmoothScrollProvider>
       </body>
     </html>
   )

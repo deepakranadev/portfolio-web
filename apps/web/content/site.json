@@ -13,7 +13,7 @@
       },
       {
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/in/deepak-rana"
+        "url": "https://www.linkedin.com/in/deepakranadev"
       }
     ]
   },
@@ -21,7 +21,8 @@
     "roles": [
       "Gamer",
       "Founder",
-      "Developer"
+      "Developer",
+      "Deepak"
     ],
     "headline": "I build production web software, end to end",
     "body": "Full-stack software engineer working mainly in TypeScript, React and Node.js",

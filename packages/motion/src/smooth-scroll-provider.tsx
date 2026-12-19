@@ -1,34 +1,50 @@
 "use client"
 
 import Lenis from "lenis"
-import { useRef } from "react"
+import { useCallback, useRef } from "react"
 
 import { gsap, ScrollTrigger, useGSAP } from "./lib/gsap"
 import { isIntroCovering, onIntroClear } from "./lib/intro"
-import { FINE_POINTER, MOTION_REDUCED } from "./lib/media.utils"
+import { FINE_POINTER } from "./lib/media.utils"
+import { ScrollLockContext } from "./lib/scroll-lock"
 import type { SmoothScrollProviderProps } from "./smooth-scroll-provider.types"
 
 /** Lenis follows the wheel by this share per frame: higher is a shorter glide. */
-const LERP = { full: 0.09, reduced: 0.2 }
+const LERP = 0.09
 
 /**
- * Mount once near the root. Touch keeps native scrolling. Reduced motion gets a
- * much shorter glide, by the owner's decision (docs/MOTION_SPEC.md).
+ * Mount once near the root. Touch keeps native scrolling. With reduced motion
+ * Lenis itself drops the glide, so scrolling is instant.
  */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const rootRef = useRef<HTMLDivElement>(null)
+  const lenisRef = useRef<Lenis | null>(null)
+  const isLockedRef = useRef(false)
+
+  // The intro and an open dialog can overlap: scroll only when both are gone.
+  const syncLenis = useCallback(() => {
+    if (isLockedRef.current || isIntroCovering()) lenisRef.current?.stop()
+    else lenisRef.current?.start()
+  }, [])
+
+  const setLocked = useCallback(
+    (isLocked: boolean) => {
+      isLockedRef.current = isLocked
+      syncLenis()
+    },
+    [syncLenis]
+  )
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
-      mm.add({ isFine: FINE_POINTER, isReduced: MOTION_REDUCED }, (context) => {
-        if (!context.conditions?.isFine) return
-        const lerp = context.conditions.isReduced ? LERP.reduced : LERP.full
-        const lenis = new Lenis({ lerp, stopInertiaOnNavigate: true })
+      mm.add(FINE_POINTER, () => {
+        const lenis = new Lenis({ lerp: LERP, stopInertiaOnNavigate: true })
         const raf = (seconds: number) => lenis.raf(seconds * 1000)
 
-        if (isIntroCovering()) lenis.stop()
-        const stopWaiting = onIntroClear(() => lenis.start())
+        lenisRef.current = lenis
+        syncLenis()
+        const stopWaiting = onIntroClear(syncLenis)
 
         lenis.on("scroll", ScrollTrigger.update)
         gsap.ticker.add(raf)
@@ -39,11 +55,16 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
           gsap.ticker.remove(raf)
           gsap.ticker.lagSmoothing(500, 33) // GSAP's defaults
           lenis.destroy()
+          lenisRef.current = null
         }
       })
     },
     { scope: rootRef }
   )
 
-  return <div ref={rootRef}>{children}</div>
+  return (
+    <ScrollLockContext value={setLocked}>
+      <div ref={rootRef}>{children}</div>
+    </ScrollLockContext>
+  )
 }

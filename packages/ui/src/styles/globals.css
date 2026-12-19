@@ -4,8 +4,8 @@
 @import "@workspace/design-tokens/theme.css";
 
 @custom-variant dark (&:is(.dark *));
-@source "../../../apps/**/*.{ts,tsx}";
-@source "../../../components/**/*.{ts,tsx}";
+@source "../../../../apps/**/*.{ts,tsx}";
+@source "../../../motion/src/**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
 
 @theme inline {
@@ -45,6 +45,7 @@
 
 /* One dark theme: shadcn's names mapped to the Kestrel tokens. */
 :root {
+    color-scheme: dark;
     --background: var(--color-surface);
     --foreground: var(--color-on-surface);
     --card: var(--color-surface-container);

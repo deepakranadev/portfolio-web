@@ -14,29 +14,28 @@ import type { MarqueeProps } from "./marquee.types"
 export function Marquee({ label, children, className }: MarqueeProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  const setRateRef = useRef<((rate: number) => void) | null>(null)
 
-  const { contextSafe } = useGSAP(
+  useGSAP(
     () => {
       const root = rootRef.current
-      if (!root) return
+      const [loop] = trackRef.current?.getAnimations() ?? []
+      if (!root || !loop) return
+      // One tween for every hover. A new one each time would pile up.
+      setRateRef.current = gsap.quickTo(loop, "playbackRate", {
+        duration: DURATION.coast,
+        ease: EASE.rise,
+      })
       root.dataset.coast = ""
       return () => delete root.dataset.coast
     },
     { scope: rootRef }
   )
 
-  const updateSpeed = contextSafe(() => {
-    const root = rootRef.current
-    const [loop] = trackRef.current?.getAnimations() ?? []
-    if (!root || !loop) return
-    const isHeld = root.matches(":hover, :focus-visible")
-    gsap.to(loop, {
-      playbackRate: isHeld ? 0 : 1,
-      duration: DURATION.coast,
-      ease: EASE.rise,
-      overwrite: true,
-    })
-  })
+  function updateSpeed() {
+    const isHeld = rootRef.current?.matches(":hover, :focus-visible")
+    setRateRef.current?.(isHeld ? 0 : 1)
+  }
 
   return (
     <div

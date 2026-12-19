@@ -11,3 +11,8 @@ export interface QuickNavGroup {
 export interface QuickNavProps {
   groups: readonly QuickNavGroup[]
 }
+
+export interface QuickNavDialogProps extends QuickNavProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}

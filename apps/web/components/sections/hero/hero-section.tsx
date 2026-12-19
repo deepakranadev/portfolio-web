@@ -23,7 +23,10 @@ export function HeroSection({
           <p className="font-display text-headline-lg-mobile text-on-surface-muted md:text-headline-lg">
             <span className="sr-only">I am {roles.join(", ")}</span>
             <span aria-hidden>I am </span>
-            <RoleRoll roles={roles} className="text-vermilion" />
+            <RoleRoll
+              roles={roles}
+              className="cursor-pointer rounded-sm text-vermilion outline-offset-4 outline-ring focus-visible:outline-2"
+            />
           </p>
         </HeroRise>
         <SplitHeadline

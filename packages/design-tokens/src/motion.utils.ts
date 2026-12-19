@@ -26,7 +26,7 @@ export const DURATION = {
   page: 0.6,
   wheel: 0.9,
   open: 0.9,
-  /** A loop gliding to a stop under the pointer, and back up to speed. */
+  /** The marquee gliding to a stop under the pointer, and back up to speed. */
   coast: 0.8,
 } as const
 

@@ -136,7 +136,7 @@ rounded:
 
 ## Motion & Micro-interaction
 
-One default easing curve, `cubic-bezier(0.2, 0, 0, 1)`, with `power4.out` and `power3.out` for entrances only. Color, border, and opacity states change in `320ms`. Longer motion is reserved for the once-per-session intro, headline and scroll reveals, focal media, diagram lines and page transitions. No decorative looping animations apart from the Technologies marquee and the hero's role wheel, no blur except on the role wheel, no springs, no glowing pulses, and no layout-shifting transforms. Full rules, including reduced motion, are in `docs/MOTION_SPEC.md`.
+One default easing curve, `cubic-bezier(0.2, 0, 0, 1)`, with `power4.out` and `power3.out` for entrances only. Color, border, and opacity states change in `320ms`. Longer motion is reserved for the once-per-session intro, headline and scroll reveals, focal media, diagram lines and page transitions. No decorative looping animations apart from the Technologies marquee, no blur except on the role wheel, no springs, no glowing pulses, and no layout-shifting transforms. Full rules, including reduced motion, are in `docs/MOTION_SPEC.md`.
 
 ```yaml
 motion:

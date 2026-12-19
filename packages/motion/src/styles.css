@@ -86,8 +86,11 @@ html[data-intro="play"] [data-intro-curtain] {
   }
 }
 
-/* Lenis hides the scrollbar while stopped, which would shift the page. */
-html[data-intro].lenis.lenis-stopped {
+/*
+ * Lenis hides the scrollbar while stopped, which would shift the page. Dialogs
+ * lock it themselves and keep the scrollbar's space. `:not` outranks lenis.css.
+ */
+html:not(.lenis-autoToggle).lenis.lenis-stopped {
   overflow: visible;
 }
 
@@ -136,12 +139,14 @@ html[data-intro].lenis.lenis-stopped {
 
 /*
  * RoleRoll: faces on a wheel seen from the front. The one in front is sharp,
- * its neighbours blur and curve away, and the rest are out of sight.
+ * its neighbours blur and curve away, and the rest are out of sight. It is a
+ * button, so its text needs aligning.
  */
 [data-role-wheel] {
   --wheel-turn: 0;
   display: inline-grid;
   perspective: 7em;
+  text-align: start;
 }
 
 [data-role] {
