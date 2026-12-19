@@ -35,6 +35,7 @@
     "./intro-loader": "./src/intro-loader.tsx",
     "./hero-rise": "./src/hero-rise.tsx",
     "./reveal-on-scroll": "./src/reveal-on-scroll.tsx",
+    "./cover-scroll": "./src/cover-scroll.tsx",
     "./draw-lines": "./src/draw-lines.tsx",
     "./page-transition": "./src/page-transition.tsx"
   }

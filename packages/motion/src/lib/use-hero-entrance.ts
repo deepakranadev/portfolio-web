@@ -4,16 +4,17 @@ import { useRef, type RefObject } from "react"
 
 import { gsap, useGSAP } from "./gsap"
 import { onIntroClear } from "./intro"
-import { MOTION_ALLOWED, MOTION_REDUCED } from "./media.utils"
+import { MOTION_CONDITIONS } from "./media.utils"
+import type { HeroEntranceOptions } from "./use-hero-entrance.types"
 
 /**
  * Plays an above-the-fold entrance once, after the intro. The element needs
  * `data-hero-item`, which styles.css hides until `data-ready` is set here.
- * `play` must call `onSeen` when it ends.
+ * `play` must call `onSeen` when it ends, and only fade if `isReduced`.
  */
 export function useHeroEntrance(
   ref: RefObject<HTMLElement | null>,
-  play: (element: HTMLElement, onSeen: () => void) => void,
+  play: (element: HTMLElement, options: HeroEntranceOptions) => void,
   dependencies: unknown[] = []
 ) {
   const seenRef = useRef(false)
@@ -29,8 +30,8 @@ export function useHeroEntrance(
       }
 
       const mm = gsap.matchMedia()
-      mm.add(MOTION_REDUCED, markSeen)
-      mm.add(MOTION_ALLOWED, (context) => {
+      mm.add(MOTION_CONDITIONS, (context) => {
+        const isReduced = context.conditions?.isReduced === true
         const stopWaiting = onIntroClear(() => {
           // The CSS failsafe may have shown it already: never hide it again.
           if (seenRef.current || getComputedStyle(element).opacity !== "0") {
@@ -38,7 +39,7 @@ export function useHeroEntrance(
             return
           }
           element.dataset.ready = ""
-          context.add(() => play(element, markSeen))
+          context.add(() => play(element, { isReduced, onSeen: markSeen }))
         })
 
         return () => {

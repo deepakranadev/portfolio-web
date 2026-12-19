@@ -1,3 +1,4 @@
+import { CoverScroll } from "@workspace/motion/cover-scroll"
 import { PageTransition } from "@workspace/motion/page-transition"
 import { RevealOnScroll } from "@workspace/motion/reveal-on-scroll"
 
@@ -16,13 +17,14 @@ export default function Page() {
           <HeroSection {...site.hero} />
           <TechnologiesSection skills={site.skills} />
           <SelectedWorkSection projects={site.projects} />
-          <CraftSection items={site.craft} />
-          <AboutSection
-            person={site.person}
-            about={site.about}
-            experience={site.experience}
-            education={site.education}
-          />
+          <CoverScroll id="craft" behind={<CraftSection items={site.craft} />}>
+            <AboutSection
+              person={site.person}
+              about={site.about}
+              experience={site.experience}
+              education={site.education}
+            />
+          </CoverScroll>
         </RevealOnScroll>
       </main>
     </PageTransition>

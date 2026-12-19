@@ -16,7 +16,7 @@ The palette anchors on pure obsidian (`#0A0A0B`) and crisp warm-bone (`#F4F1EA`)
 - **Warm Bone (`warm-bone`, `on-surface`)**: Primary editorial ink (`#F4F1EA`).
 - **Warm Bone Muted (`on-surface-muted`)**: Secondary text and metadata (`#ADABA5`), maintaining strong legibility against obsidian.
 - **Hairline (`outline`)**: 1px structural dividers (`#31312C`).
-- **Vermilion (`vermilion`)**: Single accent (`#FF4D2E`), paired with dark obsidian ink (`on-vermilion: #0A0A0B`) for WCAG AA contrast. Used at most twice per screen.
+- **Vermilion (`vermilion`)**: Single accent (`#FF4D2E`), paired with dark obsidian ink (`on-vermilion: #0A0A0B`) for WCAG AA contrast. Used at most twice per screen. Never a full background: at that size it is too bright to read on. About and the footer sit on raised charcoal (`theme-raised`) with a 2px vermilion top edge.
 
 ```yaml
 colors:
@@ -136,14 +136,14 @@ rounded:
 
 ## Motion & Micro-interaction
 
-One default easing curve, `cubic-bezier(0.2, 0, 0, 1)`, with `power4.out` and `power3.out` for entrances only. Color, border, and opacity states change in `120ms`. Longer motion is reserved for the once-per-session intro, headline and scroll reveals, focal media, diagram lines and page transitions. No decorative looping animations apart from the Technologies marquee, no blur, no springs, no glowing pulses, and no layout-shifting transforms. Full rules, including reduced motion, are in `docs/MOTION_SPEC.md`.
+One default easing curve, `cubic-bezier(0.2, 0, 0, 1)`, with `power4.out` and `power3.out` for entrances only. Color, border, and opacity states change in `320ms`. Longer motion is reserved for the once-per-session intro, headline and scroll reveals, focal media, diagram lines and page transitions. No decorative looping animations apart from the Technologies marquee and the hero's role wheel, no blur except on the role wheel, no springs, no glowing pulses, and no layout-shifting transforms. Full rules, including reduced motion, are in `docs/MOTION_SPEC.md`.
 
 ```yaml
 motion:
   easing: cubic-bezier(0.2, 0, 0, 1)
-  state-change: 120ms
+  state-change: 320ms
   surface-enter: 200ms
-  scroll-reveal: 450ms
+  scroll-reveal: 600ms
   focal-media-reveal: 480ms
   page-transition: 600ms
   headline-reveal: 550ms

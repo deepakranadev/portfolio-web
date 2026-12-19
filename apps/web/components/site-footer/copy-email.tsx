@@ -30,7 +30,7 @@ export function CopyEmail({ email }: CopyEmailProps) {
         type="button"
         onClick={copy}
         aria-label={`Copy ${email}`}
-        className="inline-flex cursor-pointer items-center gap-gutter-sm rounded-sm border px-3 py-3 font-mono text-mono-sm tracking-normal outline-offset-4 outline-ring transition-[border-color] select-text hover:border-on-surface-muted focus-visible:outline-2 motion-reduce:transition-none sm:px-gutter-md"
+        className="inline-flex cursor-pointer items-center gap-gutter-sm rounded-sm border px-3 py-3 font-mono text-mono-sm tracking-normal outline-offset-4 outline-ring transition-[border-color] select-text hover:border-on-surface-muted focus-visible:outline-2 sm:px-gutter-md"
       >
         <Copy aria-hidden className="size-4 shrink-0" />
         {email}

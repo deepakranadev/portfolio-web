@@ -5,7 +5,7 @@ import { createContext, use, useRef } from "react"
 
 import type { DrawGateProps, DrawLinesProps } from "./draw-lines.types"
 import { gsap, ScrollTrigger, useGSAP } from "./lib/gsap"
-import { MOTION_ALLOWED } from "./lib/media.utils"
+import { MOTION_CONDITIONS } from "./lib/media.utils"
 import { revealOnEnter, whenOffScreen } from "./lib/scroll-reveal"
 
 /** Seconds between one step of a diagram and the next. */
@@ -20,7 +20,8 @@ export function DrawGate({ open, children }: DrawGateProps) {
 
 /**
  * Draws every `data-draw` SVG line inside, once, in the order of its number.
- * Each line needs `pathLength={1}`. Without motion the lines are just there.
+ * Each line needs `pathLength={1}`. Nothing changes place, so this also runs
+ * with reduced motion. Without JavaScript the lines are just there.
  */
 export function DrawLines({ children, className }: DrawLinesProps) {
   const isOpen = use(DrawGateContext)
@@ -36,7 +37,7 @@ export function DrawLines({ children, className }: DrawLinesProps) {
       const mm = gsap.matchMedia()
       // Use this callback's own context below. Adding the outer one here would
       // make each contain the other, and cleanup would never end.
-      mm.add(MOTION_ALLOWED, (context) => {
+      mm.add(MOTION_CONDITIONS, (context) => {
         // A RevealMask moves this element, so measure its still frame instead.
         const frame = root.closest("[data-reveal-mask]") ?? root
 

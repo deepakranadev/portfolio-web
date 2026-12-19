@@ -10,7 +10,7 @@ export function CaseStudyHeader({ project }: CaseStudyHeaderProps) {
     <header className="pt-gutter-xl pb-section">
       <Link
         href="/#work"
-        className="inline-flex items-center gap-gutter-sm py-3 text-label-md text-on-surface-muted outline-offset-4 outline-ring transition-[color] hover:text-on-surface focus-visible:outline-2 motion-reduce:transition-none"
+        className="inline-flex items-center gap-gutter-sm py-3 text-label-md text-on-surface-muted outline-offset-4 outline-ring transition-[color] hover:text-on-surface focus-visible:outline-2"
       >
         <ArrowLeft aria-hidden className="size-4" />
         Selected work

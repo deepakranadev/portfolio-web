@@ -1,13 +1,19 @@
 const SESSION_KEY = "intro-played"
 
 /**
- * Runs while the HTML is parsed, before first paint. Only a first visit to the
- * landing page, without an anchor and with motion allowed, gets the intro.
- * Blocked storage counts as already played, so it can never repeat forever.
+ * Runs while the HTML is parsed, before first paint. The landing page gets the
+ * intro once per session, unless the link points at a section. Blocked storage
+ * throws and counts as already played, so it can never repeat forever.
  */
-export const INTRO_SCRIPT = `try{if(location.pathname==="/"&&!location.hash&&!sessionStorage.getItem("${SESSION_KEY}")&&matchMedia("(prefers-reduced-motion: no-preference)").matches){sessionStorage.setItem("${SESSION_KEY}","1");document.documentElement.dataset.intro="play"}}catch{}`
+export function getIntroScript(everyLoad: boolean) {
+  return `try{if(location.pathname==="/"&&!location.hash&&(${everyLoad}||!sessionStorage.getItem("${SESSION_KEY}"))){sessionStorage.setItem("${SESSION_KEY}","1");document.documentElement.dataset.intro="play"}}catch{}`
+}
 
-/** Seconds. The sweep, then the lift: about 1.1s in total. */
-export const SWEEP_DURATION = 0.6
-/** How far into the lift the hero counts as uncovered: 99% at power4.out. */
-export const CLEAR_OFFSET = 0.28
+/** Start of each beat, in seconds. The whole intro takes about 2.1s. */
+export const BEAT = {
+  name: 0.15,
+  nameOut: 0.95,
+  open: 1.25,
+  /** The halves are far enough apart for the hero to start arriving. */
+  clear: 1.65,
+} as const

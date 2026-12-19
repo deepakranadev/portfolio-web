@@ -33,17 +33,17 @@ export function WorkRow({ project }: WorkRowProps) {
         {/* Draws over the row's hairline, as far as the preview. */}
         <span
           aria-hidden
-          className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-on-surface transition-[scale] duration-mask group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100 motion-reduce:transition-none lg:-right-gutter-xl lg:group-data-active/work:scale-x-100"
+          className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-on-surface transition-[scale] duration-mask group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100 lg:-right-gutter-xl lg:group-data-active/work:scale-x-100"
         />
         <div className="flex items-baseline justify-between gap-gutter-md">
-          <h3 className="font-display text-headline-md transition-[color] motion-reduce:transition-none lg:text-on-surface-muted lg:group-data-active/work:text-on-surface">
+          <h3 className="font-display text-headline-md transition-[color] lg:text-on-surface-muted lg:group-data-active/work:text-on-surface">
             {project.name}
             <ArrowRight
               aria-hidden
-              className="ml-gutter-md inline size-5 -translate-x-2 opacity-0 transition-[translate,opacity] duration-enter group-hover/link:translate-x-0 group-hover/link:opacity-100 group-focus-visible/link:translate-x-0 group-focus-visible/link:opacity-100 motion-reduce:transition-none"
+              className="ml-gutter-md inline size-5 -translate-x-2 opacity-0 transition-[translate,opacity] duration-hover group-hover/link:translate-x-0 group-hover/link:opacity-100 group-focus-visible/link:translate-x-0 group-focus-visible/link:opacity-100 motion-reduce:translate-x-0"
             />
           </h3>
-          <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums transition-[color] motion-reduce:transition-none lg:group-data-active/work:text-vermilion">
+          <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums transition-[color] lg:group-data-active/work:text-vermilion">
             {project.year}
           </span>
         </div>
@@ -56,14 +56,14 @@ export function WorkRow({ project }: WorkRowProps) {
         href={href}
         tabIndex={-1}
         aria-hidden
-        className="mb-gutter-xl block overflow-hidden rounded-sm border bg-surface-container transition-[opacity] duration-enter motion-reduce:transition-none lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:mb-0 lg:w-7/12 lg:border-b-0 lg:opacity-0 lg:group-data-active/work:pointer-events-auto lg:group-data-active/work:opacity-100"
+        className="mb-gutter-xl block overflow-hidden rounded-sm border bg-surface-container transition-[opacity] duration-mask lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:mb-0 lg:w-7/12 lg:border-b-0 lg:opacity-0 lg:group-data-active/work:pointer-events-auto lg:group-data-active/work:opacity-100"
       >
         <ViewTransition
           name={getProjectTransitionName(project.slug)}
           share="morph"
           default="none"
         >
-          <div className="h-full transition-[translate] duration-mask motion-reduce:transition-none lg:translate-y-gutter-lg lg:group-data-active/work:translate-y-0">
+          <div className="h-full transition-[translate] duration-page motion-safe:lg:group-not-data-active/work:translate-y-gutter-lg">
             <RevealMask className="h-full">
               <ProjectMediaSwitcher
                 media={getPreviewMedia(project)}

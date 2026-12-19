@@ -104,18 +104,21 @@
   --ease-kestrel: cubic-bezier(0.2, 0, 0, 1);
   --duration-state: 120ms;
   --duration-enter: 200ms;
+  --duration-hover: 320ms;
   --duration-mask: 480ms;
   --duration-page: 600ms;
-  --duration-rise: 450ms;
+  --duration-wheel: 900ms;
+  --duration-rise: 600ms;
   --duration-reveal: 550ms;
 
   /* Tailwind reads duration-* utilities from --transition-duration-*. */
   --transition-duration-state: var(--duration-state);
+  --transition-duration-hover: var(--duration-hover);
   --transition-duration-enter: var(--duration-enter);
   --transition-duration-rise: var(--duration-rise);
   --transition-duration-mask: var(--duration-mask);
   --transition-duration-page: var(--duration-page);
   --transition-duration-reveal: var(--duration-reveal);
-  --default-transition-duration: var(--duration-state);
+  --default-transition-duration: var(--duration-hover);
   --default-transition-timing-function: var(--ease-kestrel);
 }

@@ -8,7 +8,10 @@ import { useHeroEntrance } from "./lib/use-hero-entrance"
 import type { SplitHeadlineProps } from "./split-headline.types"
 import { getStartDelay } from "./split-headline.utils"
 
-/** Reveals a page's h1 line by line from behind a mask, once. */
+/**
+ * Reveals a page's h1 line by line from behind a mask, once. With reduced
+ * motion it fades in whole.
+ */
 export function SplitHeadline({
   trigger,
   children,
@@ -19,7 +22,19 @@ export function SplitHeadline({
 
   useHeroEntrance(
     headingRef,
-    (heading, onSeen) => {
+    (heading, { isReduced, onSeen }) => {
+      if (isReduced) {
+        gsap.from(heading, {
+          opacity: 0,
+          duration: DURATION.rise,
+          ease: EASE.rise,
+          delay: getStartDelay(trigger),
+          clearProps: "opacity",
+          onComplete: onSeen,
+        })
+        return
+      }
+
       SplitText.create(heading, {
         type: "lines",
         mask: "lines",

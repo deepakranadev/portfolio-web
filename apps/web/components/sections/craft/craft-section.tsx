@@ -3,7 +3,6 @@ import type { CraftSectionProps } from "./craft-section.types"
 export function CraftSection({ items }: CraftSectionProps) {
   return (
     <section
-      id="craft"
       aria-labelledby="craft-title"
       className="mx-auto w-full max-w-page px-gutter-lg pb-section md:px-page-margin md:pb-30"
     >

@@ -95,7 +95,7 @@ export const siteSchema = z.strictObject({
     portrait: imageSchema.optional(),
   }),
   hero: z.strictObject({
-    /** Rolled through after "I am". The last one stays. */
+    /** On the wheel after "I am". HTML without JavaScript shows the first. */
     roles: z.array(text).min(1),
     headline: text,
     body: text,

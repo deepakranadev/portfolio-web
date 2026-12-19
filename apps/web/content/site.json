@@ -18,15 +18,15 @@
     ]
   },
   "hero": {
-    "roles": ["Gamer", "Founder", "Developer", "Deepak"],
+    "roles": ["Deepak", "Gamer", "Founder", "Developer"],
     "headline": "I build web products from interface to database.",
     "body": "I'm Deepak Rana, a full-stack software engineer. I work mainly in TypeScript, React and Node.js.",
     "cta": "See my work",
     "image": {
-      "src": "/images/openloby-standings.png",
-      "alt": "OpenLoby standings screen with sample tournament data: teams ranked by placement points and finishes.",
-      "width": 1024,
-      "height": 768
+      "src": "/images/image.png",
+      "alt": "A desk with a monitor showing a concept esports dashboard: a tournament bracket beside a list of live matches.",
+      "width": 1140,
+      "height": 857
     }
   },
   "projects": [

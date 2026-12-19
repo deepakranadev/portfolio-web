@@ -8,7 +8,7 @@ export function Timeline({ entries }: TimelineProps) {
         <li
           key={`${entry.organisation}-${entry.start}`}
           data-reveal
-          className="grid gap-gutter-sm border-t py-gutter-lg md:grid-cols-[11rem_1fr] md:gap-gutter-lg"
+          className="grid gap-gutter-sm border-t py-gutter-lg md:grid-cols-[11rem_1fr] md:gap-gutter-lg lg:py-gutter-md"
         >
           <p className="font-mono text-mono-sm text-on-surface-muted tabular-nums md:pt-1.5">
             {formatPeriod(entry)}

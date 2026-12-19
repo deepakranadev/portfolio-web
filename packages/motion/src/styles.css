@@ -11,14 +11,14 @@
  * Above-the-fold entrances: avoid a flash before GSAP starts. They show
  * themselves if GSAP never does, later when the intro is covering them.
  */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media (scripting: enabled) {
   [data-hero-item]:not([data-ready]) {
     opacity: 0;
     animation: hero-failsafe 1ms 1500ms forwards;
   }
 
   html[data-intro] [data-hero-item]:not([data-ready]) {
-    animation-delay: 4000ms;
+    animation-delay: 6000ms;
   }
 }
 
@@ -38,8 +38,8 @@ html[data-intro]:not([data-intro="done"]) [data-intro-curtain] {
   inset: 0;
   z-index: 200;
   display: grid;
-  align-items: center;
-  background: var(--color-obsidian);
+  grid-template-rows: 1fr 1fr;
+  overflow: hidden;
 }
 
 /* If GSAP has not taken over by now, uncover the page. */
@@ -47,11 +47,37 @@ html[data-intro="play"] [data-intro-curtain] {
   animation: intro-failsafe 1ms 3000ms forwards;
 }
 
-[data-intro-sweep] {
+[data-intro-half] {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-obsidian);
+}
+
+[data-intro-half="top"] {
+  justify-content: flex-end;
+}
+
+/* The name comes out of the line and goes back into it. */
+[data-intro-mask] {
+  overflow: hidden;
+  padding: 0 var(--spacing-gutter-lg);
+  text-align: center;
+}
+
+[data-intro-name] {
+  padding-bottom: 0.3em;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  transform: translateY(110%);
+}
+
+[data-intro-line] {
   height: 1px;
   background: var(--color-vermilion);
   transform: scaleX(0);
-  transform-origin: left;
 }
 
 @keyframes intro-failsafe {
@@ -96,8 +122,9 @@ html[data-intro].lenis.lenis-stopped {
   padding-inline-end: var(--spacing-gutter-md);
 }
 
-[data-marquee]:hover [data-marquee-track],
-[data-marquee]:focus [data-marquee-track] {
+/* Until Marquee's script is ready to slow it down smoothly. */
+[data-marquee]:not([data-coast]):hover [data-marquee-track],
+[data-marquee]:not([data-coast]):focus-visible [data-marquee-track] {
   animation-play-state: paused;
 }
 
@@ -107,20 +134,25 @@ html[data-intro].lenis.lenis-stopped {
   }
 }
 
-/* RoleRoll: every role shares one line. Only the last shows until GSAP runs. */
-[data-role-slot] {
+/*
+ * RoleRoll: faces on a wheel seen from the front. The one in front is sharp,
+ * its neighbours blur and curve away, and the rest are out of sight.
+ */
+[data-role-wheel] {
+  --wheel-turn: 0;
   display: inline-grid;
-  overflow: hidden;
-  vertical-align: bottom;
-  cursor: pointer;
+  perspective: 7em;
 }
 
 [data-role] {
+  --distance: calc(var(--face) - var(--wheel-turn));
+  --away: max(var(--distance), -1 * var(--distance));
   grid-area: 1 / 1;
-}
-
-[data-role]:not(:last-child) {
-  visibility: hidden;
+  backface-visibility: hidden;
+  transform-origin: 50% 50% -1.15em;
+  transform: rotateX(calc(var(--distance) * -52deg));
+  opacity: calc(1 - 0.65 * min(var(--away), 1) - 0.5 * max(var(--away) - 1, 0));
+  filter: blur(calc(min(var(--away), 1) * 0.1em));
 }
 
 /* PageTransition: old page out, then new page in. Root is everything unnamed. */

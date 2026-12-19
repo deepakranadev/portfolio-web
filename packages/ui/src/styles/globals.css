@@ -78,6 +78,30 @@
     --sidebar-ring: var(--color-on-surface);
 }
 
+/* SiteHeader is sticky: anchors and focused links must stop below it. */
+:root {
+    --header-height: 6.5625rem;
+    scroll-padding-top: var(--header-height);
+}
+
+@media (min-width: 48rem) {
+    :root {
+        --header-height: 4.8125rem;
+    }
+}
+
+/*
+ * The closing band: About and the footer on raised charcoal, so the panel
+ * reads as separate when it slides over the page. Remaps the tokens, so
+ * components inside keep their usual classes.
+ */
+.theme-raised {
+    --color-surface: var(--color-surface-container-high);
+    --color-surface-container: color-mix(in srgb, var(--color-surface-container-high) 94%, var(--color-warm-bone));
+    --color-outline: color-mix(in srgb, var(--color-surface-container-high) 82%, var(--color-warm-bone));
+    --border: var(--color-outline);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

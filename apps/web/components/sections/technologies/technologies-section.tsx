@@ -26,20 +26,22 @@ export function TechnologiesSection({ skills }: TechnologiesSectionProps) {
             <span className="pointer-coarse:hidden"> · hover to pause</span>
           </p>
         </div>
-        <Marquee
-          label="Technologies"
-          className="mt-gutter-xl border-y py-gutter-lg"
-        >
-          {technologies.map((technology) => (
-            <li
-              key={technology}
-              className="flex items-center gap-3 rounded-sm border bg-surface-container px-gutter-lg py-gutter-md font-display text-title-md whitespace-nowrap"
-            >
-              <TechnologyIcon technology={technology} />
-              {technology}
-            </li>
-          ))}
-        </Marquee>
+        <div data-reveal>
+          <Marquee
+            label="Technologies"
+            className="mt-gutter-xl border-y py-gutter-lg"
+          >
+            {technologies.map((technology) => (
+              <li
+                key={technology}
+                className="flex items-center gap-3 rounded-sm border bg-surface-container px-gutter-lg py-gutter-md font-display text-title-md whitespace-nowrap"
+              >
+                <TechnologyIcon technology={technology} />
+                {technology}
+              </li>
+            ))}
+          </Marquee>
+        </div>
       </div>
     </section>
   )

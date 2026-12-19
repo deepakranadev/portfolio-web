@@ -13,7 +13,7 @@ export function NextProject({ project }: NextProjectProps) {
         className="group/next flex flex-wrap items-baseline justify-between gap-x-gutter-lg gap-y-gutter-sm py-gutter-xl outline-offset-4 outline-ring focus-visible:outline-2"
       >
         <span className="text-body-md text-on-surface-muted">Next project</span>
-        <span className="inline-flex items-center gap-gutter-md font-display text-headline-md text-on-surface-muted transition-[color] group-hover/next:text-on-surface motion-reduce:transition-none">
+        <span className="inline-flex items-center gap-gutter-md font-display text-headline-md text-on-surface-muted transition-[color] group-hover/next:text-on-surface">
           {project.name}
           <ArrowRight aria-hidden className="size-6" />
         </span>

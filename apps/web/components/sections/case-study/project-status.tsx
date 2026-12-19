@@ -10,7 +10,7 @@ export function ProjectStatus({ status }: ProjectStatusProps) {
       return (
         <a
           href={status.url}
-          className="inline-flex items-center gap-gutter-sm rounded-sm bg-primary px-gutter-lg py-3.5 text-label-md text-primary-foreground outline-offset-4 outline-ring transition-[background-color] hover:bg-warm-bone focus-visible:outline-2 motion-reduce:transition-none"
+          className="inline-flex items-center gap-gutter-sm rounded-sm bg-primary px-gutter-lg py-3.5 text-label-md text-primary-foreground outline-offset-4 outline-ring transition-[background-color] hover:bg-warm-bone focus-visible:outline-2"
         >
           Visit {new URL(status.url).hostname}
           <ArrowUpRight aria-hidden className="size-4" />

@@ -7,17 +7,19 @@ import type { HeroRiseProps } from "./hero-rise.types"
 import { gsap } from "./lib/gsap"
 import { useHeroEntrance } from "./lib/use-hero-entrance"
 
-/** Brings in the copy under the landing headline as its last line settles. */
-export function HeroRise({ children, className }: HeroRiseProps) {
+const RISE = 32
+
+/** Brings in the parts of the hero one by one, around its headline. */
+export function HeroRise({ children, order, className }: HeroRiseProps) {
   const rootRef = useRef<HTMLDivElement>(null)
 
-  useHeroEntrance(rootRef, (root, onSeen) => {
+  useHeroEntrance(rootRef, (root, { isReduced, onSeen }) => {
     gsap.from(root.children, {
-      y: 16,
+      y: isReduced ? 0 : RISE,
       opacity: 0,
       duration: DURATION.rise,
       ease: EASE.rise,
-      delay: DURATION.rise,
+      delay: order * STAGGER,
       stagger: STAGGER,
       clearProps: "transform,opacity",
       onComplete: onSeen,

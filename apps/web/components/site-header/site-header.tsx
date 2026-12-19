@@ -5,7 +5,7 @@ import { NAV_ITEMS } from "./site-header.utils"
 
 export function SiteHeader({ name }: SiteHeaderProps) {
   return (
-    <header className="border-b [view-transition-name:site-header]">
+    <header className="sticky top-0 z-5 border-b bg-surface [view-transition-name:site-header]">
       <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-x-gutter-md px-gutter-lg py-gutter-sm md:px-page-margin md:py-gutter-md">
         <Link
           href="/"
@@ -19,7 +19,7 @@ export function SiteHeader({ name }: SiteHeaderProps) {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block py-3 text-label-md text-on-surface-muted outline-offset-4 outline-ring transition-[color] hover:text-on-surface focus-visible:outline-2 motion-reduce:transition-none"
+                  className="block py-3 text-label-md text-on-surface-muted outline-offset-4 outline-ring transition-[color] hover:text-on-surface focus-visible:outline-2"
                 >
                   {item.label}
                 </Link>

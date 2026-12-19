@@ -6,8 +6,10 @@ export const KESTREL_CURVE = "0.2,0,0,1"
 
 /** Entrances only. Everything else uses kestrel, the GSAP default. */
 export const EASE = {
-  /** The intro's vermilion line, which has to be seen crossing. */
+  /** Turns that start and stop softly: the role wheel, the intro's name. */
   sweep: "power2.inOut",
+  /** The intro's line growing and its halves parting. */
+  open: "power4.inOut",
   /** Large masked moves: the curtain, headline lines and the role roll. */
   lift: "power4.out",
   /** Small rises: hero copy and scroll reveals. */
@@ -18,11 +20,15 @@ export const EASE = {
 export const DURATION = {
   state: 0.12,
   enter: 0.2,
-  rise: 0.45,
   mask: 0.48,
   reveal: 0.55,
+  rise: 0.6,
   page: 0.6,
+  wheel: 0.9,
+  open: 0.9,
+  /** A loop gliding to a stop under the pointer, and back up to speed. */
+  coast: 0.8,
 } as const
 
-/** Gap between headline lines, hero items and revealed rows, in seconds. */
-export const STAGGER = 0.08
+/** Seconds between items, long enough to read as one by one. */
+export const STAGGER = 0.12

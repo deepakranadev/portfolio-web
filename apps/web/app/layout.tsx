@@ -52,7 +52,10 @@ export default function RootLayout({
       )}
     >
       <body>
-        <IntroLoader />
+        <IntroLoader
+          name={site.person.name}
+          everyLoad={process.env.NODE_ENV === "development"}
+        />
         <ThemeProvider forcedTheme="dark">
           <SmoothScrollProvider>
             <SiteHeader name={site.person.name} />

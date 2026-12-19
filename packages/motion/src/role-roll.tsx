@@ -1,71 +1,77 @@
 "use client"
 
 import { DURATION, EASE } from "@workspace/design-tokens/motion"
-import { useRef } from "react"
+import { useRef, type CSSProperties } from "react"
 
 import { gsap, useGSAP } from "./lib/gsap"
-import { MOTION_ALLOWED } from "./lib/media.utils"
-import { useHeroEntrance } from "./lib/use-hero-entrance"
+import { onIntroClear } from "./lib/intro"
 import type { RoleRollProps } from "./role-roll.types"
-import { getSlotOffset, ROLE_HOLD } from "./role-roll.utils"
-
-function rollRoles(slot: HTMLElement, onComplete?: () => void) {
-  const words = gsap.utils.toArray<HTMLElement>("[data-role]", slot)
-  // Set now, not on the timeline's first tick, or the last role would flash.
-  gsap.set(words, {
-    visibility: "visible",
-    yPercent: (index: number) => getSlotOffset(index, 0),
-  })
-  const timeline = gsap.timeline({
-    defaults: { duration: DURATION.mask, ease: EASE.lift },
-    onComplete,
-  })
-  words.slice(1).forEach((_, step) => {
-    timeline.to(
-      words,
-      { yPercent: (index: number) => getSlotOffset(index, step + 1) },
-      `+=${ROLE_HOLD}`
-    )
-  })
-  return timeline
-}
+import { getWheelFaces, ROLE_HOLD } from "./role-roll.utils"
 
 /**
- * Rolls through the roles once and settles on the last. A click replays it.
- * With reduced motion the last role is simply there and the click does nothing.
- * The roll is decoration: give assistive tech the roles as text beside it.
+ * Turns the roles like a wheel, forever, once the intro has cleared. Hover
+ * pauses it. It turns even with reduced motion, by the owner's decision
+ * (docs/MOTION_SPEC.md). styles.css places each face from `--wheel-turn`.
+ * The wheel is decoration: give assistive tech the roles as text beside it.
  */
 export function RoleRoll({ roles, className }: RoleRollProps) {
-  const slotRef = useRef<HTMLSpanElement>(null)
-  const rollRef = useRef<gsap.core.Timeline | null>(null)
+  const wheelRef = useRef<HTMLSpanElement>(null)
+  const turnRef = useRef<gsap.core.Timeline | null>(null)
 
-  useHeroEntrance(
-    slotRef,
-    (slot, onSeen) => {
-      rollRef.current = rollRoles(slot, onSeen)
+  useGSAP(
+    (context) => {
+      const wheel = wheelRef.current
+      if (!wheel || roles.length < 2) return
+
+      return onIntroClear(() => {
+        context.add(() => {
+          const timeline = gsap.timeline({ repeat: -1 })
+          roles.forEach((_, index) => {
+            timeline.fromTo(
+              wheel,
+              { "--wheel-turn": index },
+              {
+                "--wheel-turn": index + 1,
+                duration: DURATION.wheel,
+                ease: EASE.sweep,
+                immediateRender: false,
+              },
+              `+=${ROLE_HOLD}`
+            )
+          })
+          turnRef.current = timeline
+        })
+      })
     },
-    [roles]
+    { scope: wheelRef, dependencies: [roles], revertOnUpdate: true }
   )
 
-  const { contextSafe } = useGSAP({ scope: slotRef })
-  const replay = contextSafe(() => {
-    const slot = slotRef.current
-    if (!slot || rollRef.current?.isActive()) return
-    if (!window.matchMedia(MOTION_ALLOWED).matches) return
-    rollRef.current = rollRoles(slot)
+  const { contextSafe } = useGSAP({ scope: wheelRef })
+  const setSpeed = contextSafe((timeScale: number) => {
+    if (!turnRef.current) return
+    gsap.to(turnRef.current, {
+      timeScale,
+      duration: DURATION.coast,
+      ease: EASE.rise,
+      overwrite: true,
+    })
   })
 
   return (
     <span
-      ref={slotRef}
+      ref={wheelRef}
       aria-hidden
-      data-role-slot=""
-      data-hero-item=""
-      onClick={replay}
+      data-role-wheel=""
+      onPointerEnter={() => setSpeed(0)}
+      onPointerLeave={() => setSpeed(1)}
       className={className}
     >
-      {roles.map((role) => (
-        <span key={role} data-role="">
+      {getWheelFaces(roles).map(({ index, role }) => (
+        <span
+          key={index}
+          data-role=""
+          style={{ "--face": index } as CSSProperties}
+        >
           {role}
         </span>
       ))}
