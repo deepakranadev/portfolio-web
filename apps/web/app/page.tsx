@@ -1,16 +1,14 @@
-import { Button } from "@workspace/ui/components/button"
+import { PageTransition } from "@workspace/motion/page-transition"
+
+import { HeroSection } from "@/components/sections/hero/hero-section"
+import { site } from "@/content/site.utils"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-      </div>
-    </div>
+    <PageTransition>
+      <main>
+        <HeroSection {...site.hero} />
+      </main>
+    </PageTransition>
   )
 }

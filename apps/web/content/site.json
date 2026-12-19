@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "title": "Deepak Rana, full-stack software engineer",
+    "description": "Full-stack software engineer working in TypeScript, React and Node.js. Case studies of OpenLoby, TermLedger and ShortForge."
+  },
+  "person": {
+    "name": "Deepak Rana"
+  },
+  "hero": {
+    "headline": "I build web products from interface to database.",
+    "body": "I'm Deepak Rana, a full-stack software engineer. I work mainly in TypeScript, React and Node.js.",
+    "cta": "See my work"
+  }
+}

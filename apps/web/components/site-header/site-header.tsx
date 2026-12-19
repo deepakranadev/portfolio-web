@@ -1,0 +1,33 @@
+import Link from "next/link"
+
+import type { SiteHeaderProps } from "./site-header.types"
+import { NAV_ITEMS } from "./site-header.utils"
+
+export function SiteHeader({ name }: SiteHeaderProps) {
+  return (
+    <header className="border-b [view-transition-name:site-header]">
+      <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-x-gutter-md px-gutter-lg py-gutter-sm md:px-page-margin md:py-gutter-md">
+        <Link
+          href="/"
+          className="py-gutter-sm font-display text-title-md outline-offset-4 outline-ring focus-visible:outline-2"
+        >
+          {name}
+        </Link>
+        <nav aria-label="Main">
+          <ul className="flex gap-x-gutter-md md:gap-x-gutter-xl">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="block py-3 text-label-md text-on-surface-muted outline-offset-4 outline-ring transition-[color] hover:text-on-surface focus-visible:outline-2 motion-reduce:transition-none"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  )
+}

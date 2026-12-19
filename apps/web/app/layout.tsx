@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import {
   Commissioner,
   Red_Hat_Display,
@@ -9,7 +10,9 @@ import "@workspace/motion/styles.css"
 import { SmoothScrollProvider } from "@workspace/motion/smooth-scroll-provider"
 import { cn } from "@workspace/ui/lib/utils"
 
+import { SiteHeader } from "@/components/site-header/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
+import { site } from "@/content/site.utils"
 
 const fontDisplay = Red_Hat_Display({
   subsets: ["latin"],
@@ -25,6 +28,8 @@ const fontMono = Source_Code_Pro({
   subsets: ["latin"],
   variable: "--font-face-mono",
 })
+
+export const metadata: Metadata = site.meta
 
 export default function RootLayout({
   children,
@@ -44,7 +49,10 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider forcedTheme="dark">
-          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+          <SmoothScrollProvider>
+            <SiteHeader name={site.person.name} />
+            {children}
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>

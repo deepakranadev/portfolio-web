@@ -42,6 +42,20 @@
     var(--duration-state) both;
 }
 
+/* The site header stays still and above the page while routes change. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
 @keyframes page-fade-out {
   to {
     opacity: 0;
