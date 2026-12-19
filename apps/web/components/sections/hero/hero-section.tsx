@@ -1,17 +1,17 @@
 import { HeroRise } from "@workspace/motion/hero-rise"
 import { RoleRoll } from "@workspace/motion/role-roll"
 import { SplitHeadline } from "@workspace/motion/split-headline"
-import Image from "next/image"
 import Link from "next/link"
 
 import type { HeroSectionProps } from "./hero-section.types"
+import { StandingsTable } from "./standings-table"
 
 export function HeroSection({
   roles,
   headline,
   body,
   cta,
-  image,
+  standings,
 }: HeroSectionProps) {
   return (
     <section
@@ -34,7 +34,7 @@ export function HeroSection({
           {headline}
         </SplitHeadline>
         <HeroRise order={4}>
-          <p className="mt-gutter-lg max-w-xl text-body-lg text-on-surface-muted">
+          <p className="mt-gutter-lg max-w-xl text-body-lg text-balance text-on-surface-muted">
             {body}
           </p>
           <Link
@@ -46,14 +46,7 @@ export function HeroSection({
         </HeroRise>
       </div>
       <HeroRise order={3} className="lg:col-span-5">
-        <Image
-          {...image}
-          alt={image.alt}
-          loading="eager"
-          fetchPriority="high"
-          sizes="(min-width: 1920px) 676px, (min-width: 1024px) 36vw, 100vw"
-          className="h-auto w-full rounded-sm border"
-        />
+        <StandingsTable standings={standings} />
       </HeroRise>
     </section>
   )

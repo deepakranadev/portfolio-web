@@ -10,27 +10,18 @@ export function TechnologiesSection({ skills }: TechnologiesSectionProps) {
   return (
     <section
       aria-labelledby="technologies-title"
-      className="mx-auto w-full max-w-page px-gutter-lg pb-section md:px-page-margin md:pb-30"
+      className="mx-auto w-full max-w-page px-gutter-lg md:px-page-margin"
     >
       <div className="border-t pt-section">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-gutter-lg gap-y-gutter-sm">
-          <h2
-            data-reveal
-            id="technologies-title"
-            className="font-display text-headline-lg-mobile md:text-headline-lg"
-          >
-            Technologies
-          </h2>
-          <p className="font-mono text-mono-sm text-on-surface-muted">
-            {technologies.length} core tools
-            <span className="pointer-coarse:hidden"> · hover to pause</span>
-          </p>
-        </div>
+        <h2
+          data-reveal
+          id="technologies-title"
+          className="font-display text-headline-lg-mobile md:text-headline-lg"
+        >
+          Technologies
+        </h2>
         <div data-reveal>
-          <Marquee
-            label="Technologies"
-            className="mt-gutter-xl border-y py-gutter-lg"
-          >
+          <Marquee label="Technologies" className="mt-gutter-xl">
             {technologies.map((technology) => (
               <li
                 key={technology}

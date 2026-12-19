@@ -1,6 +1,6 @@
-import type { Education, Experience, Person } from "@/content/site.types"
+import type { Education, Experience } from "@/content/site.types"
 
-import type { PortraitMedia, TimelineEntry } from "./about-section.types"
+import type { TimelineEntry } from "./about-section.types"
 
 const MONTHS = [
   "Jan",
@@ -44,14 +44,4 @@ export function getTimeline(
     })),
   ]
   return entries.sort((a, b) => b.start.localeCompare(a.start))
-}
-
-export function getPortraitMedia({ name, portrait }: Person): PortraitMedia {
-  if (portrait) return { kind: "photo", image: portrait }
-
-  const initials = name
-    .split(/\s+/)
-    .map((word) => word.charAt(0))
-    .join("")
-  return { kind: "placeholder", initials }
 }

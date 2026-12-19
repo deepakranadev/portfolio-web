@@ -13,7 +13,7 @@ export function CaseStudyDecisions({ decisions }: CaseStudyDecisionsProps) {
       >
         Technical decisions
       </h2>
-      <div className="border-b lg:col-span-8">
+      <div className="lg:col-span-8">
         {decisions.map((decision) => (
           <div
             key={decision.title}

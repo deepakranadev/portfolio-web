@@ -68,6 +68,24 @@ const architectureSchema = z.discriminatedUnion("kind", [
   }),
 ])
 
+/** A sample OpenLoby table. Totals and ranks are worked out, not typed in. */
+const standingsSchema = z.strictObject({
+  title: text,
+  progress: text,
+  /** Must say that the data is a sample. */
+  caption: text,
+  teams: z
+    .array(
+      z.strictObject({
+        name: text,
+        wins: z.int().nonnegative(),
+        placement: z.int().nonnegative(),
+        finishes: z.int().nonnegative(),
+      })
+    )
+    .min(1),
+})
+
 const projectSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   name: text,
@@ -100,7 +118,7 @@ export const siteSchema = z.strictObject({
     headline: text,
     body: text,
     cta: text,
-    image: imageSchema,
+    standings: standingsSchema,
   }),
   projects: z
     .array(projectSchema)
@@ -124,7 +142,7 @@ export const siteSchema = z.strictObject({
         .strictObject({
           organisation: text,
           role: text,
-          summary: text,
+          summary: text.optional(),
           ...period,
         })
         .refine(endsAfterStart, periodError)

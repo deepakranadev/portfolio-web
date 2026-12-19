@@ -43,12 +43,12 @@ The stagger is 120ms everywhere, so items arrive one by one. The intro's line an
 
 ## 4. Landing entrance
 
-| At    | What                                                                    | Component                   |
-| ----- | ----------------------------------------------------------------------- | --------------------------- |
-| 0s    | A vermilion line grows from the centre of an obsidian screen, 900ms     | `IntroLoader`               |
-| 0.1s  | The name rises out of the line, then sinks back into it at 0.7s         | `IntroLoader`               |
-| 0.95s | The line splits and the two halves part up and down, 900ms              | `IntroLoader`               |
-| 1.3s  | The hero arrives 120ms apart: role, headline lines, image, copy, button | `HeroRise`, `SplitHeadline` |
+| At    | What                                                                           | Component                   |
+| ----- | ------------------------------------------------------------------------------ | --------------------------- |
+| 0s    | A vermilion line grows from the centre of an obsidian screen, 900ms            | `IntroLoader`               |
+| 0.1s  | The name rises out of the line, then sinks back into it at 0.7s                | `IntroLoader`               |
+| 0.95s | The line splits and the two halves part up and down, 900ms                     | `IntroLoader`               |
+| 1.3s  | The hero arrives 120ms apart: role, headline lines, points table, copy, button | `HeroRise`, `SplitHeadline` |
 
 **The intro** plays once per session (`sessionStorage`) on a first load of `/` without an anchor, and on every load in development. An inline script decides before first paint by setting `<html data-intro>`; `lib/intro.ts` lists its states. The page is fully rendered underneath. Lenis is stopped until it clears. If GSAP never starts, CSS removes it after 3s. It also plays with reduced motion, by the owner's decision.
 
@@ -56,9 +56,9 @@ The stagger is 120ms everywhere, so items arrive one by one. The intro's line an
 
 **Entrances wait** for the intro through `useHeroEntrance`. It is the only place CSS may hide content, through `data-hero-item`, and the CSS failsafe shows it again after 1.5s (6s under the intro). Never hide something the reader has already seen. With reduced motion the parts fade in the same order without moving.
 
-**Headlines** are the landing and case study `h1` only, split by line with `autoSplit`, `aria: "auto"` and a revert at the end. `.reveal-line` has padding for descenders.
+**Headlines** are the landing and case study `h1` only, split by line with `autoSplit`, and `aria: "auto"`. They stay split, because restoring the text would count as a later LCP. `.reveal-line` has padding for descenders.
 
-The hero image is the likely LCP element, so load it with `loading="eager"` and `fetchPriority="high"`, not the deprecated `priority`. On the landing page it arrives with the headline, and the intro's beats add directly to its LCP, so keep them short; on a case study it is never animated.
+The intro's beats add directly to the landing page's LCP, so keep them short. A case study image is never animated and is the likely LCP element there: load it with `loading="eager"` and `fetchPriority="high"`, not the deprecated `priority`.
 
 ## 5. Scroll
 
@@ -79,7 +79,7 @@ Every trigger starts at `"top 80%"` and runs once. No `scrub`, `pin`, `snap` or 
 
 **Craft to About:** `CoverScroll` pins Engineering craft when its end is reached, and About slides up over it and the sticky header to fill the screen with the footer. It is `position: sticky`, driven only by the reader's scroll. Its `id` sits on the wrapper because a pinned element cannot be scrolled to.
 
-**Selected work:** switching crossfades the frames in 480ms while the new content slides up 24px in 600ms. The active row's hairline draws across and its arrow slides in.
+**Selected work:** switching crossfades the frames in 480ms while the new content slides up 24px in 600ms. The active row's vermilion hairline draws across and its arrow slides in.
 
 ## 6. Page transitions
 

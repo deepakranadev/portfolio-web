@@ -4,6 +4,8 @@ import type { siteSchema } from "./site.schema"
 
 export type Site = z.infer<typeof siteSchema>
 export type HeroContent = Site["hero"]
+export type Standings = HeroContent["standings"]
+export type StandingsTeam = Standings["teams"][number]
 
 export type Project = Site["projects"][number]
 export type ProjectStatusContent = Project["status"]

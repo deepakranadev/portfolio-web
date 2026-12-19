@@ -4,9 +4,9 @@ export function CraftSection({ items }: CraftSectionProps) {
   return (
     <section
       aria-labelledby="craft-title"
-      className="mx-auto w-full max-w-page px-gutter-lg pb-section md:px-page-margin md:pb-30"
+      className="mx-auto w-full max-w-page px-gutter-lg py-section md:px-page-margin md:py-30"
     >
-      <div className="grid gap-gutter-xl border-t pt-section lg:grid-cols-12 lg:gap-gutter-lg">
+      <div className="grid gap-gutter-xl lg:grid-cols-12 lg:gap-gutter-lg">
         <h2
           data-reveal
           id="craft-title"
@@ -14,7 +14,7 @@ export function CraftSection({ items }: CraftSectionProps) {
         >
           Engineering craft
         </h2>
-        <div className="border-b lg:col-span-7">
+        <div className="lg:col-span-7">
           {items.map((item) => (
             <div
               key={item.title}

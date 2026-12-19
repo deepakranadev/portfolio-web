@@ -3,7 +3,7 @@ import { formatPeriod } from "./about-section.utils"
 
 export function Timeline({ entries }: TimelineProps) {
   return (
-    <ol className="border-b">
+    <ol>
       {entries.map((entry) => (
         <li
           key={`${entry.organisation}-${entry.start}`}
@@ -17,9 +17,11 @@ export function Timeline({ entries }: TimelineProps) {
             <h3 className="font-display text-title-md text-balance">
               {entry.title} · {entry.organisation}
             </h3>
-            <p className="mt-gutter-xs text-body-md text-on-surface-muted">
-              {entry.summary}
-            </p>
+            {entry.summary ? (
+              <p className="mt-gutter-xs text-body-md text-on-surface-muted">
+                {entry.summary}
+              </p>
+            ) : null}
           </div>
         </li>
       ))}

@@ -19,14 +19,63 @@
   },
   "hero": {
     "roles": ["Deepak", "Gamer", "Founder", "Developer"],
-    "headline": "I build web products from interface to database.",
-    "body": "I'm Deepak Rana, a full-stack software engineer. I work mainly in TypeScript, React and Node.js.",
+    "headline": "I build production web software, end to end",
+    "body": "Full-stack software engineer working mainly in TypeScript, React and Node.js",
     "cta": "See my work",
-    "image": {
-      "src": "/images/image.png",
-      "alt": "A desk with a monitor showing a concept esports dashboard: a tournament bracket beside a list of live matches.",
-      "width": 1140,
-      "height": 857
+    "standings": {
+      "title": "Overall standings",
+      "progress": "After match 5",
+      "caption": "OpenLoby points table with sample data, top 8 of 16 teams",
+      "teams": [
+        {
+          "name": "Night Harbour",
+          "wins": 2,
+          "placement": 31,
+          "finishes": 44
+        },
+        {
+          "name": "Redline",
+          "wins": 1,
+          "placement": 26,
+          "finishes": 41
+        },
+        {
+          "name": "Monsoon Five",
+          "wins": 1,
+          "placement": 24,
+          "finishes": 36
+        },
+        {
+          "name": "Last Zone",
+          "wins": 0,
+          "placement": 21,
+          "finishes": 33
+        },
+        {
+          "name": "Quiet Hours",
+          "wins": 1,
+          "placement": 14,
+          "finishes": 35
+        },
+        {
+          "name": "Slow Peek",
+          "wins": 0,
+          "placement": 15,
+          "finishes": 28
+        },
+        {
+          "name": "Paper Tigers",
+          "wins": 0,
+          "placement": 12,
+          "finishes": 26
+        },
+        {
+          "name": "Kite Club",
+          "wins": 0,
+          "placement": 8,
+          "finishes": 24
+        }
+      ]
     }
   },
   "projects": [
@@ -208,13 +257,12 @@
     },
     {
       "title": "Testing",
-      "body": "OpenLoby uses Vitest and Playwright. TermLedger uses Vitest."
+      "body": "OpenLoby's tests check that teams still level after every tiebreaker share a rank. TermLedger's check that CGST and SGST round the same way when an amount does not split evenly."
     }
   ],
   "about": {
     "paragraphs": [
-      "I'm a software engineer at Pennep, where I started as an intern and moved into a full-time role. I graduated in 2026 with a B.Tech in computer science, specialising in IoT, cybersecurity and blockchain.",
-      "Outside work I competed in BGMI from 2021 to 2025 and founded OTR Esports in April 2022. OpenLoby comes from that world."
+      "By day I'm a software engineer at Pennep. I also spent four years competing in BGMI, which is where OpenLoby comes from."
     ]
   },
   "experience": [
@@ -223,28 +271,27 @@
       "role": "Software Engineer",
       "start": "2026-07",
       "end": null,
-      "summary": "I moved into this full-time role after a six-month internship."
+      "summary": "Continued full-time after my internship."
     },
     {
       "organisation": "Pennep",
       "role": "Software Engineer Intern",
       "start": "2026-01",
       "end": "2026-07",
-      "summary": "A full-time, six-month internship in the final year of my degree."
+      "summary": "Full-time for six months in the final year of my degree."
     },
     {
       "organisation": "OTR Esports",
       "role": "Founder",
       "start": "2022-04",
       "end": null,
-      "summary": "I founded OTR Esports while competing in BGMI."
+      "summary": "Started while I was competing in BGMI."
     },
     {
       "organisation": "BGMI",
       "role": "Competitive player",
       "start": "2021",
-      "end": "2025",
-      "summary": "I competed in BGMI esports. OpenLoby, my points table app, comes from that world."
+      "end": "2025"
     }
   ],
   "education": [

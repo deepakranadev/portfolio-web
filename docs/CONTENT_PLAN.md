@@ -32,17 +32,17 @@ TypeScript alone cannot check JSON unions such as project status, so the schema 
 
 ### Shape
 
-| Key            | Fields                                                            |
-| -------------- | ----------------------------------------------------------------- |
-| `meta`         | `title`, `description`                                            |
-| `person`       | `name`, `email`, `links[]` (`label`, `url`), optional `portrait`  |
-| `hero`         | `roles[]`, `headline`, `body`, `cta`, `image` (a real screenshot) |
-| `projects[]`   | See below. Array order is display order                           |
-| `skills[]`     | `group`, `items[]`. A new technology also needs an icon           |
-| `craft[]`      | `title`, `body`. Facts must come from `caseStudy` or `stack`      |
-| `about`        | `paragraphs[]`                                                    |
-| `experience[]` | `organisation`, `role`, `summary`, `start`, `end`                 |
-| `education[]`  | `institution`, `qualification`, `summary`, `start`, `end`         |
+| Key            | Fields                                                                                       |
+| -------------- | -------------------------------------------------------------------------------------------- |
+| `meta`         | `title`, `description`                                                                       |
+| `person`       | `name`, `email`, `links[]` (`label`, `url`), optional `portrait`                             |
+| `hero`         | `roles[]`, `headline`, `body`, `cta`, `standings` (a sample OpenLoby table, labelled as one) |
+| `projects[]`   | See below. Array order is display order                                                      |
+| `skills[]`     | `group`, `items[]`. A new technology also needs an icon                                      |
+| `craft[]`      | `title`, `body`. Facts must come from `caseStudy`, `stack` or section 5                      |
+| `about`        | `paragraphs[]`                                                                               |
+| `experience[]` | `organisation`, `role`, optional `summary`, `start`, `end`                                   |
+| `education[]`  | `institution`, `qualification`, `summary`, `start`, `end`                                    |
 
 **Project**
 
@@ -256,18 +256,21 @@ This is the proposed first version. Items in section 6 need confirming before la
 
 What the copy above is based on. "Read" means the code was read, not run.
 
-| Claim                                    | Source                                                                          | Checked             |
-| ---------------------------------------- | ------------------------------------------------------------------------------- | ------------------- |
-| OpenLoby write queue                     | `Codex/src/features/matches/matchWriteCoordinator.ts`                           | Read                |
-| OpenLoby integer scoring                 | `Codex/src/domain/scoring/scorePrecision.ts`                                    | Read                |
-| OpenLoby shared ranks                    | `Codex/src/domain/scoring/resolveTies.ts`                                       | Read                |
-| TermLedger webhook handling              | `Shopify/src/lib/webhooks/handler.ts`                                           | Read                |
-| TermLedger tax                           | `Shopify/src/lib/tax/calculator.ts`                                             | Read                |
-| TermLedger invoice copies and credit gap | `Shopify/src/lib/invoices/service.ts`                                           | Read                |
-| ShortForge approvals                     | `Final Year Projet/src/app/project/[id]/images/page.tsx`, `PipelineStepper.tsx` | Read                |
-| ShortForge script length                 | `Final Year Projet/src/app/api/ai/script/route.ts`                              | Read                |
-| ShortForge captions and assembly         | `Final Year Projet/src/app/api/ai/assemble/route.ts`                            | Read                |
-| Jobs, esports, degree                    | Deepak                                                                          | Stated, not checked |
+| Claim                                    | Source                                                                                                     | Checked             |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------- |
+| OpenLoby write queue                     | `Codex/src/features/matches/matchWriteCoordinator.ts`                                                      | Read                |
+| OpenLoby integer scoring                 | `Codex/src/domain/scoring/scorePrecision.ts`                                                               | Read                |
+| OpenLoby shared ranks                    | `Codex/src/domain/scoring/resolveTies.ts`                                                                  | Read                |
+| TermLedger webhook handling              | `Shopify/src/lib/webhooks/handler.ts`                                                                      | Read                |
+| TermLedger tax                           | `Shopify/src/lib/tax/calculator.ts`                                                                        | Read                |
+| TermLedger invoice copies and credit gap | `Shopify/src/lib/invoices/service.ts`                                                                      | Read                |
+| ShortForge approvals                     | `Final Year Projet/src/app/project/[id]/images/page.tsx`, `PipelineStepper.tsx`                            | Read                |
+| ShortForge script length                 | `Final Year Projet/src/app/api/ai/script/route.ts`                                                         | Read                |
+| ShortForge captions and assembly         | `Final Year Projet/src/app/api/ai/assemble/route.ts`                                                       | Read                |
+| OpenLoby shared-rank test                | `Codex/tests/scoring/resolveTies.test.ts`                                                                  | Test run, passes    |
+| TermLedger tax rounding test             | `Shopify/tests/unit/tax-calculator.test.ts`                                                                | Test run, passes    |
+| Hero table columns and scoring           | `Codex/src/domain/tournaments/scoringPresets.ts`, `StandingsTable.tsx`. Team names and scores are invented | Read                |
+| Jobs, esports, degree                    | Deepak                                                                                                     | Stated, not checked |
 
 ### Problems found in the projects
 
