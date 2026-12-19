@@ -6,6 +6,7 @@ import { notFound } from "next/navigation"
 import { CaseStudy } from "@/components/sections/case-study/case-study"
 import { getNextProject, getProject } from "@/content/project.utils"
 import { site } from "@/content/site.utils"
+import { getProjectMetadata } from "@/lib/metadata.utils"
 
 import type { CaseStudyPageProps } from "./page.types"
 
@@ -22,10 +23,7 @@ export async function generateMetadata({
   const project = getProject(slug)
   if (!project) notFound()
 
-  return {
-    title: `${project.name}, ${site.person.name}`,
-    description: project.summary,
-  }
+  return getProjectMetadata(site, project)
 }
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {

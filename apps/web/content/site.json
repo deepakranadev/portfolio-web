@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Deepak Rana, full-stack software engineer",
-    "description": "Full-stack software engineer working in TypeScript, React and Node.js. Case studies of OpenLoby, TermLedger and ShortForge."
+    "title": "Deepak Rana — Full-stack software engineer",
+    "description": "I'm a full-stack software engineer working in TypeScript, React and Node.js. Read how I built OpenLoby, TermLedger and ShortForge."
   },
   "person": {
     "name": "Deepak Rana",
@@ -18,7 +18,11 @@
     ]
   },
   "hero": {
-    "roles": ["Deepak", "Gamer", "Founder", "Developer"],
+    "roles": [
+      "Gamer",
+      "Founder",
+      "Developer"
+    ],
     "headline": "I build production web software, end to end",
     "body": "Full-stack software engineer working mainly in TypeScript, React and Node.js",
     "cta": "See my work",
@@ -99,7 +103,11 @@
       "architecture": {
         "kind": "queue",
         "caption": "How a match is saved",
-        "writers": ["Autosave", "Finalise", "Close"],
+        "writers": [
+          "Autosave",
+          "Finalise",
+          "Close"
+        ],
         "queue": "One queue per match",
         "rule": "One action runs at a time",
         "store": "IndexedDB"
@@ -235,15 +243,28 @@
   "skills": [
     {
       "group": "Interface",
-      "items": ["TypeScript", "React", "Next.js", "Tailwind CSS"]
+      "items": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS"
+      ]
     },
     {
       "group": "Backend and data",
-      "items": ["Node.js", "PostgreSQL", "Prisma", "Supabase"]
+      "items": [
+        "Node.js",
+        "PostgreSQL",
+        "Prisma",
+        "Supabase"
+      ]
     },
     {
       "group": "Testing",
-      "items": ["Vitest", "Playwright"]
+      "items": [
+        "Vitest",
+        "Playwright"
+      ]
     }
   ],
   "craft": [

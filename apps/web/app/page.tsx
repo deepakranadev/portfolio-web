@@ -8,6 +8,9 @@ import { HeroSection } from "@/components/sections/hero/hero-section"
 import { SelectedWorkSection } from "@/components/sections/selected-work/selected-work-section"
 import { TechnologiesSection } from "@/components/sections/technologies/technologies-section"
 import { site } from "@/content/site.utils"
+import { getHomeMetadata } from "@/lib/metadata.utils"
+
+export const metadata = getHomeMetadata(site)
 
 export default function Page() {
   return (

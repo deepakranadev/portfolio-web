@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import {
   Commissioner,
   Red_Hat_Display,
@@ -18,6 +17,7 @@ import { SiteHeader } from "@/components/site-header/site-header"
 import { SkipLink } from "@/components/skip-link"
 import { ThemeProvider } from "@/components/theme-provider"
 import { site } from "@/content/site.utils"
+import { getRootMetadata } from "@/lib/metadata.utils"
 
 const fontDisplay = Red_Hat_Display({
   subsets: ["latin"],
@@ -34,7 +34,7 @@ const fontMono = Source_Code_Pro({
   variable: "--font-face-mono",
 })
 
-export const metadata: Metadata = site.meta
+export const metadata = getRootMetadata(site)
 
 export default function RootLayout({
   children,
