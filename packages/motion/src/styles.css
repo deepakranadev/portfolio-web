@@ -42,6 +42,12 @@
     var(--duration-state) both;
 }
 
+/* Project image shared by the landing preview and the case study hero. */
+::view-transition-group(.morph) {
+  animation-duration: var(--duration-page);
+  animation-timing-function: var(--ease-kestrel);
+}
+
 /* The site header stays still and above the page while routes change. */
 ::view-transition-group(site-header) {
   animation: none;

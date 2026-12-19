@@ -10,5 +10,159 @@
     "headline": "I build web products from interface to database.",
     "body": "I'm Deepak Rana, a full-stack software engineer. I work mainly in TypeScript, React and Node.js.",
     "cta": "See my work"
-  }
+  },
+  "projects": [
+    {
+      "slug": "openloby",
+      "name": "OpenLoby",
+      "summary": "Turns BGMI match results into tournament standings and a shareable points table.",
+      "year": "2026",
+      "status": {
+        "kind": "in-development"
+      },
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "IndexedDB",
+        "Vitest",
+        "Playwright"
+      ],
+      "images": [],
+      "architecture": {
+        "kind": "queue",
+        "caption": "How a match is saved",
+        "writers": ["Autosave", "Finalise", "Close"],
+        "queue": "One queue per match",
+        "rule": "One action runs at a time",
+        "store": "IndexedDB"
+      },
+      "caseStudy": {
+        "problem": "After each BGMI match, an organiser has to turn placements and kills into points, add them to the running total, settle ties and post a table. By hand, one wrong cell changes the standings.",
+        "solution": "OpenLoby covers that job from start to finish: create a tournament, add teams, set the scoring rules, enter results, check the standings and export the table as a PNG. It runs in the browser and needs no account.",
+        "decisions": [
+          {
+            "title": "One write queue per match",
+            "body": "Results autosave while the organiser types, so a late autosave could overwrite a finalised match. Every write for a match goes through one queue, and only one save, finalise or close action can run at a time."
+          },
+          {
+            "title": "Scores stored as whole units",
+            "body": "Scoring rules can use decimals, and adding decimals in JavaScript can produce tiny errors that break ties wrongly. Scores are converted to hundredths and added as integers. Values with more than two decimal places are rejected, not rounded."
+          },
+          {
+            "title": "Equal teams share a rank",
+            "body": "Organisers choose the order of tiebreakers. If teams are still level after all of them, they share a rank. The app keeps their display order stable but does not pretend one finished higher."
+          }
+        ],
+        "unfinished": "Tournament data stays in one browser, so organisers cannot yet share a tournament or switch devices. An earlier prototype explored reading results from screenshots with OCR; the current version uses manual entry."
+      }
+    },
+    {
+      "slug": "termledger",
+      "name": "TermLedger",
+      "summary": "A Shopify app that lets smaller stores offer Net 15 and Net 30 payment terms to business buyers.",
+      "year": "2026",
+      "status": {
+        "kind": "in-development"
+      },
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "PostgreSQL",
+        "Prisma",
+        "Shopify GraphQL Admin API",
+        "Vitest"
+      ],
+      "images": [],
+      "architecture": {
+        "kind": "branch",
+        "caption": "How a webhook is handled",
+        "input": "Shopify webhook",
+        "check": "Save the event ID under a unique constraint",
+        "outcomes": [
+          {
+            "when": "New event",
+            "then": "Processed"
+          },
+          {
+            "when": "Repeat",
+            "then": "Acknowledged and ignored"
+          },
+          {
+            "when": "Processing fails",
+            "then": "Record removed so a retry can run"
+          }
+        ]
+      },
+      "caseStudy": {
+        "problem": "Business buyers often expect to pay 15 or 30 days after ordering. TermLedger is for stores that are not on Shopify Plus and need to track who owes what, keep buyers within a credit limit and issue tax invoices.",
+        "solution": "The merchant approves a buyer and sets their terms and credit limit. The buyer orders from the cart on those terms. TermLedger creates the Shopify draft order, records the invoice, generates a GST or VAT PDF and handles payment reminders.",
+        "decisions": [
+          {
+            "title": "Webhooks that can arrive twice",
+            "body": "Shopify can deliver the same webhook more than once. Each event ID is saved under a unique database constraint before it is processed, so a repeat is acknowledged and ignored. If processing fails, the record is removed so a retry can run."
+          },
+          {
+            "title": "Tax calculated in whole paise",
+            "body": "Amounts are integers in the smallest currency unit. For Indian invoices, the buyer's and seller's state codes decide whether tax is split into CGST and SGST or charged as IGST."
+          },
+          {
+            "title": "Invoices keep their own copy of the details",
+            "body": "Each invoice stores the buyer and seller details as they were when it was issued. Editing a customer later does not change an old invoice."
+          }
+        ],
+        "unfinished": "Credit is checked before the Shopify order is created and again before the invoice is saved. Two orders placed at the same moment could still both pass, so that check needs a database lock before real merchants use it."
+      }
+    },
+    {
+      "slug": "shortforge",
+      "name": "ShortForge",
+      "summary": "Takes a topic and produces a captioned vertical video, with a review step between stages.",
+      "year": "2026",
+      "status": {
+        "kind": "in-development"
+      },
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "Supabase",
+        "FFmpeg",
+        "Groq",
+        "ElevenLabs",
+        "Fal.ai"
+      ],
+      "images": [],
+      "architecture": {
+        "kind": "stages",
+        "caption": "How a video is made",
+        "stages": [
+          "Theme",
+          "Thumbnail",
+          "Script and voice",
+          "Scenes",
+          "Final video"
+        ],
+        "gate": "Every scene approved first"
+      },
+      "caseStudy": {
+        "problem": "Making a short video means writing a script, recording a voiceover, finding footage, adding captions and editing it together. Generating it all in one go is quick, but one poor step spoils the result.",
+        "solution": "ShortForge splits the work into theme, thumbnail, script and voice, scenes, and final video. The user reviews the output as they go, and FFmpeg assembles the approved scenes, voiceover and captions into a 1080 by 1920 MP4.",
+        "decisions": [
+          {
+            "title": "Review before the next step",
+            "body": "Later steps unlock as earlier ones are approved, and every scene must be approved before the video is assembled. A weak scene is caught before it reaches the final cut."
+          },
+          {
+            "title": "Script length set by speaking speed",
+            "body": "A 30-second video needs a script that takes about 30 seconds to say. The app converts the chosen duration into a target word count and gives that to the language model."
+          },
+          {
+            "title": "Captions timed to the voice",
+            "body": "When word timings are available from transcription, captions are grouped into up to three words and break at the end of a sentence. Without them, the app falls back to even timing per scene."
+          }
+        ],
+        "unfinished": "Scheduled posting to Instagram is not finished. The working output is a video file."
+      }
+    }
+  ]
 }

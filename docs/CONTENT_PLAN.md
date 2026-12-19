@@ -46,14 +46,15 @@ TypeScript alone cannot check JSON unions such as project status, so the schema 
 
 **Project**
 
-| Field                                | Rule                                                                                                  |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `slug`                               | Unique. Becomes `/work/<slug>`                                                                        |
-| `name`, `summary`, `year`, `stack[]` | Required                                                                                              |
-| `status`                             | `{ "kind": "in-development" }`, or `{ "kind": "live", "url": "..." }`. A live project must have a URL |
-| `repository`                         | Optional. Public repositories only                                                                    |
-| `images[]`                           | May be empty. Each has `src`, `alt`, `width`, `height`                                                |
-| `caseStudy`                          | `problem`, `solution`, `decisions[]` (`title`, `body`), `unfinished`                                  |
+| Field                                | Rule                                                                                                                       |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `slug`                               | Unique. Becomes `/work/<slug>`                                                                                             |
+| `name`, `summary`, `year`, `stack[]` | Required                                                                                                                   |
+| `status`                             | `{ "kind": "in-development" }`, or `{ "kind": "live", "url": "..." }`. A live project must have a URL                      |
+| `repository`                         | Optional. Public repositories only                                                                                         |
+| `images[]`                           | May be empty. Each has `src`, `alt`, `width`, `height`                                                                     |
+| `architecture`                       | Required diagram, shown where there is no image. `kind` is `queue`, `branch` or `stages`. Facts must come from `caseStudy` |
+| `caseStudy`                          | `problem`, `solution`, `decisions[]` (`title`, `body`), `unfinished`                                                       |
 
 **Validation**
 
